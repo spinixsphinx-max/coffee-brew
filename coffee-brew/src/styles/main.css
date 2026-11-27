@@ -1,0 +1,200 @@
+/* ==========================================================================
+   COFFEE BREW - Brand Design System & Main Stylesheet
+   Color Palette:
+   - Warm Cream: #F7F1E5
+   - Primary Olive: #465333
+   - Dark Charcoal: #171714
+   - Secondary Beige: #E8DDC9
+   - Soft Card White: #FFFFFF
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-warm: #F7F1E5;
+  --bg-card: #FFFFFF;
+  --bg-beige-light: #F2ECE0;
+  --border-beige: #E8DDC9;
+  --border-beige-dark: #D4C5A9;
+  --primary-olive: #465333;
+  --primary-olive-dark: #313b24;
+  --primary-olive-light: #596a42;
+  --primary-olive-subtle: rgba(70, 83, 51, 0.08);
+  --dark-text: #171714;
+  --muted-text: #5c5c54;
+  --whatsapp-green: #25D366;
+  --whatsapp-dark: #1eaf53;
+
+  --font-serif-display: 'Playfair Display', Georgia, serif;
+  --font-serif-body: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-subtle: 0 4px 20px -2px rgba(23, 23, 20, 0.05);
+  --shadow-card: 0 10px 30px -4px rgba(23, 23, 20, 0.07);
+  --shadow-hover: 0 20px 40px -6px rgba(70, 83, 51, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-warm);
+  color: var(--dark-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-warm);
+  color: var(--dark-text);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-warm);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-beige-dark);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-warm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-olive);
+}
+
+/* Typography Utilities */
+.font-serif-display {
+  font-family: var(--font-serif-display);
+}
+.font-serif-body {
+  font-family: var(--font-serif-body);
+}
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+/* Border & Frame Utilities reminiscent of original menu artwork */
+.menu-frame {
+  border: 1.5px solid var(--border-beige);
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-frame:hover {
+  border-color: rgba(70, 83, 51, 0.35);
+  box-shadow: var(--shadow-card);
+}
+
+.badge-olive {
+  background-color: var(--primary-olive-subtle);
+  color: var(--primary-olive);
+  border: 1px solid rgba(70, 83, 51, 0.2);
+}
+
+/* Custom Buttons */
+.btn-primary {
+  background-color: var(--primary-olive);
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover {
+  background-color: var(--primary-olive-dark);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -4px rgba(70, 83, 51, 0.35);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-olive);
+  border: 1.5px solid var(--primary-olive);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-secondary:hover {
+  background-color: var(--primary-olive);
+  color: #FFFFFF;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -4px rgba(70, 83, 51, 0.25);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-whatsapp:hover {
+  background-color: #1eaf53;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -4px rgba(37, 211, 102, 0.4);
+}
+
+/* Modal and Drawer transitions */
+.drawer-backdrop {
+  background-color: rgba(23, 23, 20, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Category Tab Pill Active Animation */
+.tab-pill {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tab-pill.active {
+  background-color: var(--primary-olive);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px -2px rgba(70, 83, 51, 0.3);
+}
+
+/* Image zoom effect on hover */
+.img-zoom-wrap {
+  overflow: hidden;
+}
+.img-zoom-wrap img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom-wrap:hover img {
+  transform: scale(1.06);
+}
+
+/* Pulse animation for Open status */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+.status-pulse {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}

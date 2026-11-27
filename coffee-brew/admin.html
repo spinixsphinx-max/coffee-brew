@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard & Live Sync | Coffee Brew</title>
+  <meta name="description" content="Secure owner portal for Coffee Brew in Isipingo Beach. Real-time menu editing, specials builder, and multi-device synchronisation.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#F7F1E5',
+              green: '#465333',
+              'green-dark': '#313b24',
+              'green-light': '#596a42',
+              dark: '#171714',
+              beige: '#E8DDC9',
+              'beige-light': '#F2ECE0',
+              muted: '#5c5c54'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Supabase JS CDN (v2) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    .theme-card-preview {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F7F1E5;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E8DDC9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #465333;
+    }
+    .pulse-glow {
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body class="bg-[#F7F1E5] text-[#171714] font-sans antialiased min-h-screen flex flex-col selection:bg-[#465333] selection:text-white">
+
+  <!-- =========================================================================
+       LOGIN OVERLAY (Displayed when user is not authenticated)
+       ========================================================================= -->
+  <div id="loginModal" class="fixed inset-0 z-50 bg-[#171714]/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#FFFFFF] border-2 border-[#E8DDC9] rounded-3xl p-8 max-w-md w-full shadow-2xl relative overflow-hidden">
+      <!-- Decorative background glow -->
+      <div class="absolute -top-16 -right-16 w-40 h-40 bg-[#465333]/10 rounded-full blur-2xl"></div>
+
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#465333] text-[#F7F1E5] flex items-center justify-center shadow-lg mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h1 class="font-serif text-2xl font-bold text-[#171714]">Coffee Brew Portal</h1>
+        <p class="text-xs text-stone-500 mt-1">Authorized Owner Administration & Multi-Device Sync</p>
+      </div>
+
+      <div id="loginAlert" class="hidden mb-4 p-3 rounded-xl text-xs bg-red-50 text-red-700 border border-red-200"></div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5" for="loginEmail">Email Address</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            value="owner@coffeebrew.co.za" 
+            required 
+            class="w-full px-4 py-3 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] focus:outline-none focus:ring-2 focus:ring-[#465333] text-sm"
+            placeholder="owner@coffeebrew.co.za"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5" for="loginPassword">Password</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            value="CoffeeBrew2026!" 
+            required 
+            class="w-full px-4 py-3 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] focus:outline-none focus:ring-2 focus:ring-[#465333] text-sm"
+            placeholder="••••••••••••"
+          />
+        </div>
+
+        <button 
+          type="submit" 
+          id="loginSubmitBtn"
+          class="w-full py-3.5 px-6 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white font-bold text-sm tracking-wide shadow-md transition-all flex items-center justify-center gap-2"
+        >
+          <span>Sign In to Dashboard</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-[#E8DDC9] text-center">
+        <p class="text-[11px] text-stone-500 leading-relaxed">
+          Default owner credentials pre-filled for instant verification. Changes made here persist to all customer phones in real-time.
+        </p>
+        <button 
+          type="button" 
+          onclick="openSupabaseConfigModal()" 
+          class="mt-2 text-xs text-[#465333] font-bold hover:underline flex items-center justify-center gap-1 mx-auto"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Configure Supabase Project Keys</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN ADMIN PORTAL HEADER
+       ========================================================================= -->
+  <header class="bg-[#FFFFFF] border-b-2 border-[#E8DDC9] sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#465333] text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            CB
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-xl font-bold text-[#171714]">COFFEE BREW</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider bg-[#F7F1E5] text-[#465333] border border-[#E8DDC9] uppercase">
+                Owner Admin
+              </span>
+            </div>
+            <p class="text-[11px] text-stone-500">Live Multi-Device Database Sync • Isipingo Beach</p>
+          </div>
+        </div>
+
+        <!-- Center / Right Status & Controls -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Realtime Connection Status Badge -->
+          <div id="realtimeBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-glow"></span>
+            <span id="realtimeText">Live Sync Active</span>
+          </div>
+
+          <!-- Supabase Config Button -->
+          <button 
+            type="button" 
+            onclick="openSupabaseConfigModal()" 
+            title="Configure Supabase Keys"
+            class="p-2 sm:px-3 sm:py-1.5 rounded-xl border border-[#E8DDC9] hover:bg-[#F7F1E5] text-stone-700 text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-[#465333]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span class="hidden sm:inline">DB Settings</span>
+          </button>
+
+          <!-- View Live Website -->
+          <a 
+            href="./" 
+            target="_blank" 
+            class="px-3.5 py-1.5 rounded-xl border border-[#465333] text-[#465333] hover:bg-[#465333] hover:text-white text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span class="hidden sm:inline">View Cafe Site</span>
+          </a>
+
+          <!-- Logout Button -->
+          <button 
+            type="button" 
+            onclick="handleLogout()" 
+            title="Log out"
+            class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-1 sm:space-x-4 border-t border-[#E8DDC9] pt-2 overflow-x-auto custom-scrollbar" aria-label="Tabs">
+        <button 
+          type="button"
+          onclick="switchTab('overview')" 
+          id="tabBtn-overview" 
+          class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#465333] text-[#465333] whitespace-nowrap flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>Overview & Audit</span>
+        </button>
+
+        <button 
+          type="button"
+          onclick="switchTab('menu')" 
+          id="tabBtn-menu" 
+          class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-600 hover:text-[#465333] whitespace-nowrap flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Manage Menu (48 Items)</span>
+        </button>
+
+        <button 
+          type="button"
+          onclick="switchTab('specials')" 
+          id="tabBtn-specials" 
+          class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-600 hover:text-[#465333] whitespace-nowrap flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          <span>Specials Builder (7 Themes)</span>
+        </button>
+
+        <button 
+          type="button"
+          onclick="switchTab('settings')" 
+          id="tabBtn-settings" 
+          class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-600 hover:text-[#465333] whitespace-nowrap flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Website Settings & Hours</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- Notification Toast Container -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="bg-[#171714] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-stone-700">
+        <span id="toastIcon" class="w-6 h-6 rounded-full bg-[#465333] text-[#F7F1E5] flex items-center justify-center text-xs font-bold">✓</span>
+        <div>
+          <div id="toastTitle" class="text-xs font-bold">Price Updated Successfully</div>
+          <div id="toastMessage" class="text-[11px] text-stone-300">Synchronized to all connected customer devices.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         TAB 1: OVERVIEW & RECENT ACTIVITY AUDIT
+         ======================================================================= -->
+    <section id="tab-overview" class="tab-content space-y-8">
+      
+      <!-- Top Alert / Welcome Banner -->
+      <div class="bg-gradient-to-r from-[#465333] to-[#313b24] text-white p-6 rounded-3xl shadow-lg relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur-xs mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 pulse-glow"></span>
+            <span>Real-time Cloud Replication Enabled</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Coffee Brew Live Administration</h2>
+          <p class="text-sm text-white/80 max-w-2xl mt-1 leading-relaxed">
+            Every edit you make here instantly propagates across all customer smartphones and desktops via Supabase WebSockets. No rebuilds, no cache lag, no discrepancies.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white p-5 rounded-2xl border-2 border-[#E8DDC9] shadow-xs">
+          <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">Active Menu Items</div>
+          <div id="kpiMenuItemsCount" class="text-3xl font-extrabold text-[#171714] font-serif mt-2">48</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-1">10 Authentic Categories</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border-2 border-[#E8DDC9] shadow-xs">
+          <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">Active Specials</div>
+          <div id="kpiSpecialsCount" class="text-3xl font-extrabold text-[#465333] font-serif mt-2">3</div>
+          <div class="text-[11px] text-stone-500 mt-1">Rendered on Homepage</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border-2 border-[#E8DDC9] shadow-xs">
+          <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">WhatsApp Line</div>
+          <div class="text-lg font-bold text-[#171714] font-mono mt-2.5">06 786 34567</div>
+          <div class="text-[11px] text-stone-500 mt-1">+27 67 863 4567</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border-2 border-[#E8DDC9] shadow-xs">
+          <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">Database Status</div>
+          <div id="kpiDbStatus" class="text-lg font-bold text-emerald-700 mt-2.5 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>Online & Synced</span>
+          </div>
+          <div id="kpiLastSync" class="text-[11px] text-stone-500 mt-1">Heartbeat active</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Bar -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E8DDC9] rounded-2xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-sm text-[#171714]">Quick Management Actions</h3>
+          <p class="text-xs text-stone-500">Frequently used owner shortcuts</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button 
+            type="button" 
+            onclick="switchTab('specials'); openCreateSpecialModal();" 
+            class="px-4 py-2 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white text-xs font-bold transition-all flex items-center gap-2 shadow-xs"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Create New Special</span>
+          </button>
+          <button 
+            type="button" 
+            onclick="openAddItemModal()" 
+            class="px-4 py-2 rounded-xl border border-[#465333] text-[#465333] hover:bg-[#F7F1E5] text-xs font-bold transition-all flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Menu Item</span>
+          </button>
+          <button 
+            type="button" 
+            onclick="triggerManualRefresh()" 
+            class="px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-stone-700 hover:bg-stone-50 text-xs font-bold transition-all flex items-center gap-1.5"
+            title="Refetch all tables now"
+          >
+            <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Force Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Recent Activity Audit Log Table -->
+      <div class="bg-white rounded-3xl border-2 border-[#E8DDC9] p-6 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#171714]">Recent Activity & Price Audit Log</h3>
+            <p class="text-xs text-stone-500">Every price edit, special promotion, or status update recorded for full accountability.</p>
+          </div>
+          <span class="text-xs font-bold text-[#465333] bg-[#F7F1E5] px-3 py-1 rounded-full border border-[#E8DDC9]">
+            Live Audit Stream
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#E8DDC9] text-stone-500 uppercase tracking-wider text-[10px]">
+                <th class="py-3 px-4 font-bold">Action</th>
+                <th class="py-3 px-4 font-bold">Item / Entity</th>
+                <th class="py-3 px-4 font-bold">Previous Value</th>
+                <th class="py-3 px-4 font-bold">New Value</th>
+                <th class="py-3 px-4 font-bold">Author</th>
+                <th class="py-3 px-4 font-bold">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="activityLogTableBody" class="divide-y divide-stone-100 font-medium">
+              <!-- Rendered dynamically -->
+              <tr>
+                <td colspan="6" class="text-center py-8 text-stone-400">Loading audit history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: MANAGE MENU (48 ITEMS & SIZE-SPECIFIC PRICING)
+         ======================================================================= -->
+    <section id="tab-menu" class="tab-content hidden space-y-6">
+
+      <!-- Header & Search/Filters -->
+      <div class="bg-white p-6 rounded-3xl border-2 border-[#E8DDC9] shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-[#171714]">Manage Menu & Price Rates</h2>
+            <p class="text-xs text-stone-500 mt-0.5">Edit prices, manage independent cup sizes (S/M/L), or toggle active visibility.</p>
+          </div>
+          <button 
+            type="button" 
+            onclick="openAddItemModal()" 
+            class="px-5 py-2.5 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white text-xs font-bold tracking-wide shadow-md transition-all flex items-center gap-2 self-start md:self-auto"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Add New Menu Item</span>
+          </button>
+        </div>
+
+        <!-- Search Bar & Filters -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative flex-1 w-full">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input 
+              type="text" 
+              id="menuSearchInput" 
+              oninput="filterMenuItems()"
+              placeholder="Search by item name, description or tag..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] focus:outline-none focus:ring-2 focus:ring-[#465333] text-xs"
+            />
+          </div>
+
+          <select 
+            id="menuStatusFilter" 
+            onchange="filterMenuItems()" 
+            class="w-full sm:w-44 px-3 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#465333]"
+          >
+            <option value="all">All Statuses</option>
+            <option value="active">Active Only</option>
+            <option value="inactive">Hidden Only</option>
+          </select>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-4 pt-4 border-t border-[#E8DDC9]">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar text-xs">
+            <button 
+              type="button" 
+              onclick="selectCategoryFilter('all')" 
+              data-category="all" 
+              class="category-pill-btn px-3 py-1.5 rounded-lg font-bold border transition-all bg-[#465333] text-white border-[#465333] shrink-0"
+            >
+              All Categories (48)
+            </button>
+            <button type="button" onclick="selectCategoryFilter('hot-drinks')" data-category="hot-drinks" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">☕ Hot Drinks</button>
+            <button type="button" onclick="selectCategoryFilter('cold-drinks')" data-category="cold-drinks" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🧊 Cold Drinks</button>
+            <button type="button" onclick="selectCategoryFilter('shakes-boba')" data-category="shakes-boba" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🥤 Shakes & Boba</button>
+            <button type="button" onclick="selectCategoryFilter('specialty-drinks')" data-category="specialty-drinks" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🍹 Specialty Drinks</button>
+            <button type="button" onclick="selectCategoryFilter('burgers-chicken')" data-category="burgers-chicken" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🍔 Burgers</button>
+            <button type="button" onclick="selectCategoryFilter('sandwiches')" data-category="sandwiches" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🥪 Sandwiches</button>
+            <button type="button" onclick="selectCategoryFilter('pies')" data-category="pies" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🥧 Puff Pies</button>
+            <button type="button" onclick="selectCategoryFilter('savouries')" data-category="savouries" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🥟 Savouries</button>
+            <button type="button" onclick="selectCategoryFilter('bubble-waffles')" data-category="bubble-waffles" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🧇 Bubble Waffles</button>
+            <button type="button" onclick="selectCategoryFilter('baking')" data-category="baking" class="category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0">🍰 Baking & Cakes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Items Table Card -->
+      <div class="bg-white rounded-3xl border-2 border-[#E8DDC9] p-6 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b-2 border-[#E8DDC9] text-stone-500 uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-4 font-bold">Item Name & Category</th>
+                <th class="py-3 px-4 font-bold">Description</th>
+                <th class="py-3 px-4 font-bold">Pricing Breakdown</th>
+                <th class="py-3 px-4 font-bold text-center">Status</th>
+                <th class="py-3 px-4 font-bold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="menuItemsTableBody" class="divide-y divide-stone-100">
+              <!-- Rendered dynamically -->
+              <tr>
+                <td colspan="5" class="text-center py-12 text-stone-400">Loading menu items...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: SPECIALS BUILDER (7 DECORATIVE THEMES & LIVE CARD PREVIEW)
+         ======================================================================= -->
+    <section id="tab-specials" class="tab-content hidden space-y-8">
+
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#E8DDC9] shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-[#171714]">Specials & Promotions Manager</h2>
+            <p class="text-xs text-stone-500 mt-1">
+              Create seasonal promos, burger combos and drinks deals with 7 curated decorative themes.
+            </p>
+          </div>
+          <button 
+            type="button" 
+            onclick="openCreateSpecialModal()" 
+            class="px-5 py-2.5 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white text-xs font-bold tracking-wide shadow-md transition-all flex items-center gap-2 self-start sm:self-auto"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Create New Special</span>
+          </button>
+        </div>
+
+        <!-- Active Specials List Grid -->
+        <div id="specialsListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: WEBSITE SETTINGS & OPENING HOURS
+         ======================================================================= -->
+    <section id="tab-settings" class="tab-content hidden space-y-6">
+
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#E8DDC9] shadow-sm max-w-4xl mx-auto">
+        <div class="mb-6">
+          <h2 class="font-serif text-2xl font-bold text-[#171714]">Website Settings & Opening Hours</h2>
+          <p class="text-xs text-stone-500 mt-1">
+            Update store contact details, WhatsApp ordering number and weekly operating schedule.
+          </p>
+        </div>
+
+        <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="space-y-6">
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingBusinessName">Business Name</label>
+              <input 
+                type="text" 
+                id="settingBusinessName" 
+                required 
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-semibold focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingTagline">Brand Tagline</label>
+              <input 
+                type="text" 
+                id="settingTagline" 
+                required 
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-semibold focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingPhoneDisplay">Phone Display Number</label>
+              <input 
+                type="text" 
+                id="settingPhoneDisplay" 
+                required 
+                placeholder="06 786 34567"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-mono focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingWhatsappNumber">WhatsApp Ordering Number (No +)</label>
+              <input 
+                type="text" 
+                id="settingWhatsappNumber" 
+                required 
+                placeholder="27678634567"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-mono focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingInstagramHandle">Instagram Handle</label>
+              <input 
+                type="text" 
+                id="settingInstagramHandle" 
+                required 
+                placeholder="@coffeebrew_1"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingInstagramUrl">Instagram Full URL</label>
+              <input 
+                type="url" 
+                id="settingInstagramUrl" 
+                required 
+                placeholder="https://www.instagram.com/coffeebrew_1/"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="settingAddressLine">Physical Address</label>
+            <input 
+              type="text" 
+              id="settingAddressLine" 
+              required 
+              placeholder="Shop 4, 21 The Avenue East, Isipingo Beach"
+              class="w-full px-4 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+            />
+          </div>
+
+          <!-- Opening Hours Blocks -->
+          <div class="pt-4 border-t border-[#E8DDC9]">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-stone-700 mb-3">Opening Hours</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-[#F7F1E5] p-3 rounded-xl border border-[#E8DDC9]">
+                <div class="font-bold text-xs text-[#465333]">Monday – Thursday</div>
+                <input 
+                  type="text" 
+                  id="hoursMonThu" 
+                  value="07:00 – 19:00" 
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border border-[#E8DDC9] text-xs bg-white focus:outline-none"
+                />
+              </div>
+
+              <div class="bg-[#F7F1E5] p-3 rounded-xl border border-[#E8DDC9]">
+                <div class="font-bold text-xs text-[#465333]">Friday – Saturday</div>
+                <input 
+                  type="text" 
+                  id="hoursFriSat" 
+                  value="08:00 – 20:00" 
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border border-[#E8DDC9] text-xs bg-white focus:outline-none"
+                />
+              </div>
+
+              <div class="bg-[#F7F1E5] p-3 rounded-xl border border-[#E8DDC9]">
+                <div class="font-bold text-xs text-[#465333]">Sunday</div>
+                <input 
+                  type="text" 
+                  id="hoursSun" 
+                  value="09:00 – 18:00" 
+                  class="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border border-[#E8DDC9] text-xs bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-end">
+            <button 
+              type="submit" 
+              class="px-6 py-3 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white font-bold text-xs tracking-wider uppercase shadow-md transition-all flex items-center gap-2"
+            >
+              <span>Save & Publish Settings</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODAL: CREATE / EDIT SPECIAL WITH LIVE CARD PREVIEW (7 THEMES)
+       ========================================================================= -->
+  <div id="specialModal" class="fixed inset-0 z-50 bg-[#171714]/80 backdrop-blur-xs hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-2 border-[#E8DDC9] rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <div class="flex items-center justify-between mb-6 border-b border-[#E8DDC9] pb-4">
+        <div>
+          <h3 id="specialModalTitle" class="font-serif text-xl font-bold text-[#171714]">Create Special Promotion</h3>
+          <p class="text-xs text-stone-500">Choose from 7 decorative themes with real-time card preview.</p>
+        </div>
+        <button type="button" onclick="closeSpecialModal()" class="text-stone-400 hover:text-stone-700 p-2">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Left: Form Controls -->
+        <form id="specialForm" onsubmit="handleSaveSpecial(event)" class="space-y-4">
+          <input type="hidden" id="specialId" value="">
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialTitle">Promotion Title</label>
+            <input 
+              type="text" 
+              id="specialTitle" 
+              oninput="updateSpecialCardPreview()" 
+              required 
+              placeholder="e.g. Morning Brew & Croissant Combo"
+              class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialDescription">Short Description</label>
+            <textarea 
+              id="specialDescription" 
+              oninput="updateSpecialCardPreview()" 
+              rows="2" 
+              placeholder="Delicious details about what's included..."
+              class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialOrigPrice">Normal Price (R)</label>
+              <input 
+                type="number" 
+                step="0.5" 
+                id="specialOrigPrice" 
+                oninput="updateSpecialCardPreview()" 
+                required 
+                placeholder="50"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs font-mono focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialPrice">Special Price (R)</label>
+              <input 
+                type="number" 
+                step="0.5" 
+                id="specialPrice" 
+                oninput="updateSpecialCardPreview()" 
+                required 
+                placeholder="38"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs font-mono font-bold text-[#465333] focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialBadge">Badge Text</label>
+              <input 
+                type="text" 
+                id="specialBadge" 
+                oninput="updateSpecialCardPreview()" 
+                placeholder="Save R12 / Chef's Pick"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialTheme">Decorative Theme</label>
+              <select 
+                id="specialTheme" 
+                onchange="updateSpecialCardPreview()" 
+                class="w-full px-3 py-2 rounded-xl border border-[#E8DDC9] text-xs font-medium focus:ring-2 focus:ring-[#465333] focus:outline-none bg-white"
+              >
+                <option value="classic-cream">1. Classic Cream (Olive & Ivory)</option>
+                <option value="coffee-house">2. Coffee House (Espresso & Gold)</option>
+                <option value="fresh-modern">3. Fresh & Modern (Sage & Mint)</option>
+                <option value="weekend-special">4. Weekend Special (Warm Terracotta)</option>
+                <option value="limited-offer">5. Limited Offer (Charcoal & Amber)</option>
+                <option value="festive-special">6. Festive Special (Burgundy & Rose)</option>
+                <option value="minimal-luxury">7. Minimal Luxury (Slate & Beige)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialStartDate">Start Date</label>
+              <input 
+                type="date" 
+                id="specialStartDate" 
+                class="w-full px-3 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialEndDate">Expiry Date (Optional)</label>
+              <input 
+                type="date" 
+                id="specialEndDate" 
+                class="w-full px-3 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="specialImageUrl">Image URL</label>
+            <input 
+              type="text" 
+              id="specialImageUrl" 
+              oninput="updateSpecialCardPreview()" 
+              placeholder="./images/coffee-brew-storefront.jpg"
+              value="./images/coffee-brew-storefront.jpg"
+              class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 pt-2">
+            <input type="checkbox" id="specialIsActive" checked class="w-4 h-4 text-[#465333] rounded">
+            <label for="specialIsActive" class="text-xs font-bold text-stone-700">Display as active on public website</label>
+          </div>
+
+          <div class="pt-4 flex justify-end gap-2 border-t border-[#E8DDC9]">
+            <button type="button" onclick="closeSpecialModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-50">Cancel</button>
+            <button type="submit" class="px-6 py-2 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white text-xs font-bold shadow-md">Save Special</button>
+          </div>
+        </form>
+
+        <!-- Right: Live Card Preview -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Live Customer Card Preview</div>
+          <div id="specialLivePreviewContainer" class="p-2 bg-[#F7F1E5] rounded-2xl border border-dashed border-[#E8DDC9]">
+            <!-- Dynamic card preview rendered here -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: EDIT MENU ITEM (SUPPORTS INDEPENDENT SIZES)
+       ========================================================================= -->
+  <div id="editItemModal" class="fixed inset-0 z-50 bg-[#171714]/80 backdrop-blur-xs hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-2 border-[#E8DDC9] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <div class="flex items-center justify-between mb-4 border-b border-[#E8DDC9] pb-3">
+        <div>
+          <h3 id="itemModalTitle" class="font-serif text-xl font-bold text-[#171714]">Edit Menu Item</h3>
+          <p class="text-xs text-stone-500">Updates sync to all customer devices in real-time.</p>
+        </div>
+        <button type="button" onclick="closeEditItemModal()" class="text-stone-400 hover:text-stone-700 p-2">✕</button>
+      </div>
+
+      <form id="editItemForm" onsubmit="handleSaveMenuItem(event)" class="space-y-4">
+        <input type="hidden" id="editItemId" value="">
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="editItemName">Item Name</label>
+          <input 
+            type="text" 
+            id="editItemName" 
+            required 
+            class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs font-bold focus:ring-2 focus:ring-[#465333] focus:outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="editItemCategory">Category</label>
+            <select 
+              id="editItemCategory" 
+              class="w-full px-3 py-2 rounded-xl border border-[#E8DDC9] text-xs font-medium focus:ring-2 focus:ring-[#465333] focus:outline-none bg-white"
+            >
+              <option value="hot-drinks">Hot Drinks</option>
+              <option value="cold-drinks">Cold Drinks & Freezos</option>
+              <option value="shakes-boba">Shakes & Boba</option>
+              <option value="specialty-drinks">Specialty Drinks</option>
+              <option value="burgers-chicken">Burgers & Chicken</option>
+              <option value="sandwiches">Sandwiches</option>
+              <option value="pies">Puff Pies</option>
+              <option value="savouries">Savouries</option>
+              <option value="bubble-waffles">Bubble Waffles</option>
+              <option value="baking">Baking & Cakes</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="editItemBasePrice">Base Price (R)</label>
+            <input 
+              type="number" 
+              step="0.5" 
+              id="editItemBasePrice" 
+              required 
+              class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs font-mono font-bold focus:ring-2 focus:ring-[#465333] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="editItemDescription">Description</label>
+          <textarea 
+            id="editItemDescription" 
+            rows="2" 
+            class="w-full px-3.5 py-2 rounded-xl border border-[#E8DDC9] text-xs focus:ring-2 focus:ring-[#465333] focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Independent Size Pricing (Small / Medium / Large) -->
+        <div class="p-3.5 bg-[#F7F1E5] rounded-2xl border border-[#E8DDC9]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Cup / Portion Size Prices (R)</span>
+            <span class="text-[10px] text-stone-500">Leave blank if single size</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-stone-600 mb-0.5" for="sizePriceSmall">Small</label>
+              <input 
+                type="number" 
+                step="0.5" 
+                id="sizePriceSmall" 
+                placeholder="e.g. 25"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#E8DDC9] bg-white text-xs font-mono"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-stone-600 mb-0.5" for="sizePriceMed">Medium</label>
+              <input 
+                type="number" 
+                step="0.5" 
+                id="sizePriceMed" 
+                placeholder="e.g. 30"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#E8DDC9] bg-white text-xs font-mono"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-stone-600 mb-0.5" for="sizePriceLarge">Large</label>
+              <input 
+                type="number" 
+                step="0.5" 
+                id="sizePriceLarge" 
+                placeholder="e.g. 35"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#E8DDC9] bg-white text-xs font-mono"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <input type="checkbox" id="editItemIsActive" checked class="w-4 h-4 text-[#465333] rounded">
+          <label for="editItemIsActive" class="text-xs font-bold text-stone-700">Item is active & visible on customer menu</label>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-2 border-t border-[#E8DDC9]">
+          <button type="button" onclick="closeEditItemModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-50">Cancel</button>
+          <button type="submit" class="px-6 py-2 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white text-xs font-bold shadow-md">Save & Sync</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: SUPABASE CONFIGURATION (ALLOWS OWNER TO PASTE PROJECT KEYS)
+       ========================================================================= -->
+  <div id="supabaseConfigModal" class="fixed inset-0 z-50 bg-[#171714]/80 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#E8DDC9] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <div class="flex items-center justify-between mb-4 border-b border-[#E8DDC9] pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-sm">
+            ⚡
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#171714]">Supabase Live Connection</h3>
+            <p class="text-xs text-stone-500">Configure central database for multi-device sync</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSupabaseConfigModal()" class="text-stone-400 hover:text-stone-700 p-2">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="inputSupabaseUrl">Supabase Project URL</label>
+          <input 
+            type="url" 
+            id="inputSupabaseUrl" 
+            placeholder="https://your-project-id.supabase.co" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-mono focus:ring-2 focus:ring-[#465333] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1" for="inputSupabaseKey">Supabase Anon Public Key</label>
+          <input 
+            type="password" 
+            id="inputSupabaseKey" 
+            placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DDC9] bg-[#FFFDF9] text-xs font-mono focus:ring-2 focus:ring-[#465333] focus:outline-none"
+          />
+          <p class="text-[10px] text-stone-500 mt-1">Never enter your secret Service Role key. Only the public "anon" key.</p>
+        </div>
+
+        <div id="dbTestStatus" class="p-3 rounded-xl text-xs bg-stone-50 border border-stone-200 text-stone-700 flex items-center justify-between">
+          <span>Connection Status: Checking...</span>
+          <button type="button" onclick="checkConnectionNow()" class="font-bold text-[#465333] underline">Test Connection</button>
+        </div>
+
+        <div class="pt-4 flex items-center justify-between border-t border-[#E8DDC9]">
+          <button 
+            type="button" 
+            onclick="resetToDemoMode()" 
+            class="text-xs text-stone-500 hover:text-stone-800 underline font-semibold"
+          >
+            Switch to Demo / Local Mode
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeSupabaseConfigModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-50">Cancel</button>
+            <button type="button" onclick="saveSupabaseSettings()" class="px-5 py-2 rounded-xl bg-[#465333] hover:bg-[#313b24] text-white text-xs font-bold shadow-md">Save & Connect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: DELETE CONFIRMATION
+       ========================================================================= -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-50 bg-[#171714]/80 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-[#E8DDC9] rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      </div>
+      <h3 class="font-serif text-lg font-bold text-stone-900">Confirm Deletion</h3>
+      <p id="deleteConfirmPrompt" class="text-xs text-stone-500 mt-1 mb-5">Are you sure you want to delete this record? This action will sync to all connected devices.</p>
+      
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-50">Cancel</button>
+        <button type="button" id="deleteConfirmActionBtn" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ADMIN APP LOGIC (ES MODULE)
+       ========================================================================= -->
+  <script type="module">
+    import { 
+      getSupabase, 
+      testConnection, 
+      reconfigureSupabase,
+      adminSignIn, 
+      adminSignOut, 
+      getAdminSession,
+      fetchCategories, 
+      fetchMenuItems, 
+      fetchSpecials, 
+      fetchSiteSettings, 
+      fetchActivityLog,
+      updateMenuItemPrice, 
+      toggleMenuItemStatus, 
+      saveMenuItem, 
+      deleteMenuItem,
+      saveSpecial, 
+      deleteSpecial, 
+      updateSiteSettings,
+      subscribeToRealtimeChanges
+    } from './src/js/supabaseClient.js';
+    import { getActiveSupabaseConfig, saveSupabaseConfig, clearSupabaseConfig } from './src/config/supabaseConfig.js';
+
+    // Global in-memory cache
+    window.appState = {
+      user: null,
+      categories: [],
+      menuItems: [],
+      specials: [],
+      siteSettings: null,
+      activityLog: [],
+      currentCategory: 'all',
+      statusFilter: 'all',
+      searchQuery: '',
+      realtimeUnsub: null,
+      pendingDelete: null
+    };
+
+    // -------------------------------------------------------------------------
+    // INITIALIZATION & AUTHENTICATION
+    // -------------------------------------------------------------------------
+    async function initAdmin() {
+      // Check session
+      const { data } = await getAdminSession();
+      if (data && data.session && data.session.user) {
+        window.appState.user = data.session.user;
+        document.getElementById('loginModal').classList.add('hidden');
+      } else {
+        document.getElementById('loginModal').classList.remove('hidden');
+      }
+
+      await checkConnectionBadge();
+      await loadAllData();
+      setupRealtimeListeners();
+    }
+
+    async function checkConnectionBadge() {
+      const conn = await testConnection();
+      const badge = document.getElementById('realtimeBadge');
+      const text = document.getElementById('realtimeText');
+      const kpiStatus = document.getElementById('kpiDbStatus');
+
+      if (conn.mode === 'live') {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs";
+        text.textContent = "Live Supabase Sync";
+        if (kpiStatus) kpiStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>Online & Synced</span>`;
+      } else if (conn.mode === 'demo') {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 shadow-xs";
+        text.textContent = "Demo / Local Mode";
+        if (kpiStatus) kpiStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span>Demo Mode (Active)</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-800 border border-red-200 shadow-xs";
+        text.textContent = "Disconnected";
+        if (kpiStatus) kpiStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-red-500"></span><span>Offline</span>`;
+      }
+    }
+
+    // Login Form Handler
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const alertBox = document.getElementById('loginAlert');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+
+      alertBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Signing in...</span>`;
+
+      const { data, error } = await adminSignIn(email, password);
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<span>Sign In to Dashboard</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+
+      if (error) {
+        alertBox.textContent = error.message || "Failed to sign in. Please verify credentials.";
+        alertBox.classList.remove('hidden');
+      } else {
+        window.appState.user = (data && data.user) || { email };
+        document.getElementById('loginModal').classList.add('hidden');
+        showToast("Signed In", `Welcome back, ${email}`);
+        await loadAllData();
+      }
+    });
+
+    // Logout Handler
+    window.handleLogout = async function() {
+      await adminSignOut();
+      window.appState.user = null;
+      document.getElementById('loginModal').classList.remove('hidden');
+      showToast("Logged Out", "Session ended securely.");
+    };
+
+    // -------------------------------------------------------------------------
+    // DATA LOADING & RENDERING
+    // -------------------------------------------------------------------------
+    async function loadAllData() {
+      try {
+        const [categories, items, specials, settings, logs] = await Promise.all([
+          fetchCategories(),
+          fetchMenuItems(),
+          fetchSpecials(true),
+          fetchSiteSettings(),
+          fetchActivityLog(25)
+        ]);
+
+        window.appState.categories = categories || [];
+        window.appState.menuItems = items || [];
+        window.appState.specials = specials || [];
+        window.appState.siteSettings = settings || null;
+        window.appState.activityLog = logs || [];
+
+        renderOverviewKPIs();
+        renderActivityLog();
+        renderMenuItemsTable();
+        renderSpecialsList();
+        populateSettingsForm();
+      } catch (err) {
+        console.error("[Admin] Error loading data:", err);
+      }
+    }
+
+    function renderOverviewKPIs() {
+      const activeItems = window.appState.menuItems.filter(i => i.is_active !== false).length;
+      const activeSpecials = window.appState.specials.filter(s => s.is_active !== false).length;
+
+      const kpiItems = document.getElementById('kpiMenuItemsCount');
+      const kpiSpecials = document.getElementById('kpiSpecialsCount');
+
+      if (kpiItems) kpiItems.textContent = activeItems;
+      if (kpiSpecials) kpiSpecials.textContent = activeSpecials;
+    }
+
+    function renderActivityLog() {
+      const tbody = document.getElementById('activityLogTableBody');
+      if (!tbody) return;
+
+      const logs = window.appState.activityLog;
+      if (!logs || logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-stone-400">No activity logged yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = logs.map(entry => {
+        let badgeColor = "bg-stone-100 text-stone-700";
+        let actionLabel = entry.action_type || "Update";
+
+        if (entry.action_type === "price_update") {
+          badgeColor = "bg-amber-100 text-amber-800 border border-amber-200";
+          actionLabel = "Price Changed";
+        } else if (entry.action_type === "item_toggle") {
+          badgeColor = "bg-blue-100 text-blue-800 border border-blue-200";
+          actionLabel = "Visibility Toggle";
+        } else if (entry.action_type === "special_create" || entry.action_type === "item_create") {
+          badgeColor = "bg-emerald-100 text-emerald-800 border border-emerald-200";
+          actionLabel = "Created";
+        } else if (entry.action_type === "item_delete" || entry.action_type === "special_delete") {
+          badgeColor = "bg-red-100 text-red-800 border border-red-200";
+          actionLabel = "Deleted";
+        } else if (entry.action_type === "settings_update") {
+          badgeColor = "bg-purple-100 text-purple-800 border border-purple-200";
+          actionLabel = "Settings Update";
+        }
+
+        const dateStr = entry.created_at ? new Date(entry.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : "Just now";
+
+        return `
+          <tr class="hover:bg-[#F7F1E5]/50 transition-colors">
+            <td class="py-3 px-4">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold ${badgeColor}">
+                ${actionLabel}
+              </span>
+            </td>
+            <td class="py-3 px-4 font-bold text-[#171714]">${escapeHtml(entry.entity_name || entry.entity_id || 'Item')}</td>
+            <td class="py-3 px-4 font-mono text-stone-500">${entry.old_value ? escapeHtml(entry.old_value) : '—'}</td>
+            <td class="py-3 px-4 font-mono font-bold text-[#465333]">${entry.new_value ? escapeHtml(entry.new_value) : '—'}</td>
+            <td class="py-3 px-4 text-stone-500">${escapeHtml(entry.user_email || 'owner')}</td>
+            <td class="py-3 px-4 text-stone-400 text-[11px]">${dateStr}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // MENU ITEMS TABLE & EDITING
+    // -------------------------------------------------------------------------
+    function renderMenuItemsTable() {
+      const tbody = document.getElementById('menuItemsTableBody');
+      if (!tbody) return;
+
+      let items = [...window.appState.menuItems];
+
+      // Filter by Category
+      if (window.appState.currentCategory !== 'all') {
+        items = items.filter(i => (i.category || i.category_id) === window.appState.currentCategory);
+      }
+
+      // Filter by Status
+      if (window.appState.statusFilter === 'active') {
+        items = items.filter(i => i.is_active !== false);
+      } else if (window.appState.statusFilter === 'inactive') {
+        items = items.filter(i => i.is_active === false);
+      }
+
+      // Filter by Search
+      if (window.appState.searchQuery.trim()) {
+        const q = window.appState.searchQuery.toLowerCase();
+        items = items.filter(i => 
+          (i.name && i.name.toLowerCase().includes(q)) || 
+          (i.description && i.description.toLowerCase().includes(q)) ||
+          ((i.tags || []).some(t => t.toLowerCase().includes(q)))
+        );
+      }
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-stone-400">No menu items match your criteria.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(item => {
+        const catId = item.category || item.category_id || 'other';
+        const catObj = window.appState.categories.find(c => c.id === catId);
+        const catName = catObj ? catObj.name : catId;
+
+        // Size pricing pills
+        let pricingHtml = `<span class="font-mono font-bold text-sm text-[#171714]">R${item.price}</span>`;
+        if (item.sizes && typeof item.sizes === 'object' && Object.keys(item.sizes).length > 0) {
+          pricingHtml = `
+            <div class="flex flex-wrap gap-1.5 items-center">
+              ${Object.entries(item.sizes).map(([key, val]) => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-100 border border-stone-200 text-[10px] font-mono">
+                  <span class="text-stone-500 font-semibold">${key}:</span>
+                  <span class="font-bold text-[#465333]">R${val.price}</span>
+                </span>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        const isActive = item.is_active !== false;
+
+        return `
+          <tr class="hover:bg-[#FFFDF9] transition-colors ${!isActive ? 'opacity-60 bg-stone-50/50' : ''}">
+            <td class="py-3 px-4">
+              <div class="font-bold text-[#171714] text-xs">${escapeHtml(item.name)}</div>
+              <div class="text-[10px] text-stone-500">${escapeHtml(catName)}</div>
+            </td>
+            <td class="py-3 px-4 max-w-xs text-stone-600 line-clamp-2">
+              ${escapeHtml(item.description || '—')}
+            </td>
+            <td class="py-3 px-4">
+              ${pricingHtml}
+            </td>
+            <td class="py-3 px-4 text-center">
+              <button 
+                type="button" 
+                onclick="window.handleToggleItemStatus('${item.id}', ${!isActive})"
+                class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ${isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-200 hover:bg-emerald-200' : 'bg-stone-200 text-stone-600 border border-stone-300 hover:bg-stone-300'}"
+                title="Click to toggle status"
+              >
+                <span class="w-1.5 h-1.5 rounded-full mr-1.5 ${isActive ? 'bg-emerald-600' : 'bg-stone-400'}"></span>
+                <span>${isActive ? 'Active' : 'Hidden'}</span>
+              </button>
+            </td>
+            <td class="py-3 px-4 text-right space-x-1">
+              <button 
+                type="button" 
+                onclick="window.openEditItemModal('${item.id}')" 
+                class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-[#465333] hover:text-white text-stone-700 font-bold text-[11px] transition-all"
+              >
+                Edit
+              </button>
+              <button 
+                type="button" 
+                onclick="window.confirmDeleteItem('${item.id}', '${escapeHtml(item.name).replace(/'/g, "\\'")}')" 
+                class="px-2 py-1 rounded-lg text-red-600 hover:bg-red-50 text-[11px] font-semibold transition-all"
+                title="Delete item"
+              >
+                ✕
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.filterMenuItems = function() {
+      window.appState.searchQuery = document.getElementById('menuSearchInput').value;
+      window.appState.statusFilter = document.getElementById('menuStatusFilter').value;
+      renderMenuItemsTable();
+    };
+
+    window.selectCategoryFilter = function(catId) {
+      window.appState.currentCategory = catId;
+      document.querySelectorAll('.category-pill-btn').forEach(btn => {
+        if (btn.getAttribute('data-category') === catId) {
+          btn.className = "category-pill-btn px-3 py-1.5 rounded-lg font-bold border transition-all bg-[#465333] text-white border-[#465333] shrink-0";
+        } else {
+          btn.className = "category-pill-btn px-3 py-1.5 rounded-lg font-medium border border-[#E8DDC9] bg-[#FFFDF9] hover:bg-[#F7F1E5] text-stone-700 shrink-0";
+        }
+      });
+      renderMenuItemsTable();
+    };
+
+    window.handleToggleItemStatus = async function(id, newStatus) {
+      const item = window.appState.menuItems.find(i => i.id === id);
+      const name = item ? item.name : "Item";
+      const adminEmail = window.appState.user ? window.appState.user.email : "owner@coffeebrew.co.za";
+
+      const res = await toggleMenuItemStatus(id, newStatus, adminEmail, name);
+      if (!res.error) {
+        showToast("Visibility Updated", `${name} is now ${newStatus ? 'visible' : 'hidden'} on customer phones.`);
+        await loadAllData();
+      } else {
+        alert("Error toggling status: " + res.error.message);
+      }
+    };
+
+    window.openEditItemModal = function(id) {
+      const item = window.appState.menuItems.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('itemModalTitle').textContent = `Edit: ${item.name}`;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('editItemName').value = item.name || '';
+      document.getElementById('editItemCategory').value = item.category || item.category_id || 'hot-drinks';
+      document.getElementById('editItemBasePrice').value = item.price || 0;
+      document.getElementById('editItemDescription').value = item.description || '';
+      document.getElementById('editItemIsActive').checked = item.is_active !== false;
+
+      // Sizes
+      const sizes = item.sizes || {};
+      document.getElementById('sizePriceSmall').value = sizes.Small ? sizes.Small.price : '';
+      document.getElementById('sizePriceMed').value = sizes.Medium ? sizes.Medium.price : '';
+      document.getElementById('sizePriceLarge').value = sizes.Large ? sizes.Large.price : '';
+
+      document.getElementById('editItemModal').classList.remove('hidden');
+    };
+
+    window.openAddItemModal = function() {
+      document.getElementById('itemModalTitle').textContent = "Add New Menu Item";
+      document.getElementById('editItemId').value = "";
+      document.getElementById('editItemName').value = "";
+      document.getElementById('editItemCategory').value = "hot-drinks";
+      document.getElementById('editItemBasePrice').value = "30";
+      document.getElementById('editItemDescription').value = "";
+      document.getElementById('editItemIsActive').checked = true;
+      document.getElementById('sizePriceSmall').value = "";
+      document.getElementById('sizePriceMed').value = "";
+      document.getElementById('sizePriceLarge').value = "";
+
+      document.getElementById('editItemModal').classList.remove('hidden');
+    };
+
+    window.closeEditItemModal = function() {
+      document.getElementById('editItemModal').classList.add('hidden');
+    };
+
+    window.handleSaveMenuItem = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('editItemId').value;
+      const name = document.getElementById('editItemName').value.trim();
+      const cat = document.getElementById('editItemCategory').value;
+      const basePrice = parseFloat(document.getElementById('editItemBasePrice').value) || 0;
+      const desc = document.getElementById('editItemDescription').value.trim();
+      const isActive = document.getElementById('editItemIsActive').checked;
+
+      const pSmall = document.getElementById('sizePriceSmall').value;
+      const pMed = document.getElementById('sizePriceMed').value;
+      const pLarge = document.getElementById('sizePriceLarge').value;
+
+      const sizesObj = {};
+      if (pSmall) sizesObj["Small"] = { label: "Small (250 ml)", price: parseFloat(pSmall) };
+      if (pMed) sizesObj["Medium"] = { label: "Medium (350 ml)", price: parseFloat(pMed) };
+      if (pLarge) sizesObj["Large"] = { label: "Large (500 ml)", price: parseFloat(pLarge) };
+
+      const adminEmail = window.appState.user ? window.appState.user.email : "owner@coffeebrew.co.za";
+
+      const payload = {
+        name,
+        category: cat,
+        category_id: cat,
+        price: basePrice,
+        sizes: sizesObj,
+        description: desc,
+        is_active: isActive
+      };
+      if (id) payload.id = id;
+
+      const res = await saveMenuItem(payload, adminEmail);
+      if (!res.error) {
+        showToast("Menu Item Saved", `${name} synchronized to all devices.`);
+        closeEditItemModal();
+        await loadAllData();
+      } else {
+        alert("Failed to save menu item: " + res.error.message);
+      }
+    };
+
+    window.confirmDeleteItem = function(id, name) {
+      window.appState.pendingDelete = { type: 'item', id, name };
+      document.getElementById('deleteConfirmPrompt').textContent = `Are you sure you want to permanently delete "${name}"? This change will remove it from all connected customer menus.`;
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    };
+
+    // -------------------------------------------------------------------------
+    // SPECIALS BUILDER (7 DECORATIVE THEMES)
+    // -------------------------------------------------------------------------
+    const THEME_STYLES = {
+      'classic-cream': {
+        name: 'Classic Cream',
+        bg: 'bg-[#FFFDF9]',
+        border: 'border-[#465333]',
+        headerBg: 'bg-[#465333]',
+        headerText: 'text-[#F7F1E5]',
+        badgeBg: 'bg-[#E8DDC9]',
+        badgeText: 'text-[#465333]',
+        accent: '#465333'
+      },
+      'coffee-house': {
+        name: 'Coffee House',
+        bg: 'bg-[#211812]',
+        border: 'border-[#C89D7C]',
+        headerBg: 'bg-[#3A2A1E]',
+        headerText: 'text-[#F5EBE1]',
+        badgeBg: 'bg-[#C89D7C]',
+        badgeText: 'text-[#211812]',
+        accent: '#C89D7C'
+      },
+      'fresh-modern': {
+        name: 'Fresh & Modern',
+        bg: 'bg-[#F2F7F2]',
+        border: 'border-[#2E5A36]',
+        headerBg: 'bg-[#2E5A36]',
+        headerText: 'text-white',
+        badgeBg: 'bg-[#D6E8D8]',
+        badgeText: 'text-[#1E3F24]',
+        accent: '#2E5A36'
+      },
+      'weekend-special': {
+        name: 'Weekend Special',
+        bg: 'bg-[#FFF9F2]',
+        border: 'border-[#D96B27]',
+        headerBg: 'bg-[#D96B27]',
+        headerText: 'text-white',
+        badgeBg: 'bg-[#FFE2CF]',
+        badgeText: 'text-[#963F0B]',
+        accent: '#D96B27'
+      },
+      'limited-offer': {
+        name: 'Limited Offer',
+        bg: 'bg-[#1C1C1E]',
+        border: 'border-[#E5A93C]',
+        headerBg: 'bg-[#2A2A2D]',
+        headerText: 'text-white',
+        badgeBg: 'bg-[#E5A93C]',
+        badgeText: 'text-[#171714]',
+        accent: '#E5A93C'
+      },
+      'festive-special': {
+        name: 'Festive Special',
+        bg: 'bg-[#FFF5F7]',
+        border: 'border-[#A32244]',
+        headerBg: 'bg-[#A32244]',
+        headerText: 'text-white',
+        badgeBg: 'bg-[#FAD1DB]',
+        badgeText: 'text-[#6D112B]',
+        accent: '#A32244'
+      },
+      'minimal-luxury': {
+        name: 'Minimal Luxury',
+        bg: 'bg-[#FFFFFF]',
+        border: 'border-[#171714]',
+        headerBg: 'bg-[#171714]',
+        headerText: 'text-white',
+        badgeBg: 'bg-[#E8DDC9]',
+        badgeText: 'text-[#171714]',
+        accent: '#171714'
+      }
+    };
+
+    function renderSpecialsList() {
+      const container = document.getElementById('specialsListContainer');
+      if (!container) return;
+
+      const specials = window.appState.specials;
+      if (!specials || specials.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-12 text-center text-stone-400 bg-[#F7F1E5] rounded-3xl border border-dashed border-[#E8DDC9]">
+            <p class="font-bold">No active specials configured.</p>
+            <p class="text-xs mt-1">Click "Create New Special" to publish your first promotion.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = specials.map(item => {
+        const theme = THEME_STYLES[item.theme] || THEME_STYLES['classic-cream'];
+        const isDark = item.theme === 'coffee-house' || item.theme === 'limited-offer';
+        const textColor = isDark ? 'text-white' : 'text-[#171714]';
+        const mutedColor = isDark ? 'text-stone-300' : 'text-stone-600';
+        const savings = Math.max(0, item.original_price - item.special_price);
+
+        return `
+          <div class="rounded-3xl border-2 ${theme.border} ${theme.bg} p-5 shadow-md flex flex-col justify-between transition-all hover:shadow-xl relative overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${theme.badgeBg} ${theme.badgeText}">
+                  ${escapeHtml(item.badge || 'Special')}
+                </span>
+                <span class="text-[10px] font-bold ${item.is_active ? 'text-emerald-500' : 'text-stone-400'}">
+                  ${item.is_active ? '● Active on Site' : '○ Draft / Hidden'}
+                </span>
+              </div>
+
+              ${item.image_url ? `
+                <div class="h-36 rounded-2xl overflow-hidden mb-3 border border-stone-200">
+                  <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">
+                </div>
+              ` : ''}
+
+              <h4 class="font-serif text-lg font-bold ${textColor} leading-tight mb-1.5">
+                ${escapeHtml(item.title)}
+              </h4>
+              <p class="text-xs ${mutedColor} line-clamp-2 mb-4 leading-relaxed">
+                ${escapeHtml(item.description || '')}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex items-baseline justify-between pt-3 border-t border-stone-200/40 mb-4">
+                <div>
+                  <span class="text-xs line-through ${isDark ? 'text-stone-400' : 'text-stone-400'} mr-2">R${item.original_price}</span>
+                  <span class="text-2xl font-black font-serif ${textColor}">R${item.special_price}</span>
+                </div>
+                ${savings > 0 ? `
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500 text-white">Save R${savings}</span>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <button 
+                  type="button" 
+                  onclick="window.openEditSpecialModal('${item.id}')" 
+                  class="flex-1 py-2 rounded-xl bg-stone-100 hover:bg-[#465333] hover:text-white text-stone-700 font-bold text-xs transition-all text-center"
+                >
+                  Edit Special
+                </button>
+                <button 
+                  type="button" 
+                  onclick="window.confirmDeleteSpecial('${item.id}', '${escapeHtml(item.title).replace(/'/g, "\\'")}')" 
+                  class="p-2 rounded-xl text-red-500 hover:bg-red-50 transition-all"
+                  title="Delete Special"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openCreateSpecialModal = function() {
+      document.getElementById('specialModalTitle').textContent = "Create New Special Promotion";
+      document.getElementById('specialId').value = "";
+      document.getElementById('specialTitle').value = "";
+      document.getElementById('specialDescription').value = "";
+      document.getElementById('specialOrigPrice').value = "65";
+      document.getElementById('specialPrice').value = "45";
+      document.getElementById('specialBadge').value = "Special Offer";
+      document.getElementById('specialTheme').value = "classic-cream";
+      document.getElementById('specialStartDate').value = new Date().toISOString().split("T")[0];
+      document.getElementById('specialEndDate').value = "";
+      document.getElementById('specialImageUrl').value = "./images/coffee-brew-storefront.jpg";
+      document.getElementById('specialIsActive').checked = true;
+
+      updateSpecialCardPreview();
+      document.getElementById('specialModal').classList.remove('hidden');
+    };
+
+    window.openEditSpecialModal = function(id) {
+      const item = window.appState.specials.find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('specialModalTitle').textContent = `Edit: ${item.title}`;
+      document.getElementById('specialId').value = item.id;
+      document.getElementById('specialTitle').value = item.title;
+      document.getElementById('specialDescription').value = item.description || '';
+      document.getElementById('specialOrigPrice').value = item.original_price;
+      document.getElementById('specialPrice').value = item.special_price;
+      document.getElementById('specialBadge').value = item.badge || 'Special Offer';
+      document.getElementById('specialTheme').value = item.theme || 'classic-cream';
+      document.getElementById('specialStartDate').value = item.start_date || '';
+      document.getElementById('specialEndDate').value = item.end_date || '';
+      document.getElementById('specialImageUrl').value = item.image_url || './images/coffee-brew-storefront.jpg';
+      document.getElementById('specialIsActive').checked = item.is_active !== false;
+
+      updateSpecialCardPreview();
+      document.getElementById('specialModal').classList.remove('hidden');
+    };
+
+    window.closeSpecialModal = function() {
+      document.getElementById('specialModal').classList.add('hidden');
+    };
+
+    window.updateSpecialCardPreview = function() {
+      const title = document.getElementById('specialTitle').value || "Special Title Here";
+      const desc = document.getElementById('specialDescription').value || "Description will appear right here for customers to view.";
+      const orig = parseFloat(document.getElementById('specialOrigPrice').value) || 0;
+      const spec = parseFloat(document.getElementById('specialPrice').value) || 0;
+      const badge = document.getElementById('specialBadge').value || "Special Offer";
+      const themeKey = document.getElementById('specialTheme').value;
+      const img = document.getElementById('specialImageUrl').value;
+      const theme = THEME_STYLES[themeKey] || THEME_STYLES['classic-cream'];
+
+      const isDark = themeKey === 'coffee-house' || themeKey === 'limited-offer';
+      const textColor = isDark ? 'text-white' : 'text-[#171714]';
+      const mutedColor = isDark ? 'text-stone-300' : 'text-stone-600';
+      const savings = Math.max(0, orig - spec);
+
+      const previewHtml = `
+        <div class="rounded-2xl border-2 ${theme.border} ${theme.bg} p-5 shadow-sm max-w-sm mx-auto">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${theme.badgeBg} ${theme.badgeText}">
+              ${escapeHtml(badge)}
+            </span>
+            <span class="text-[10px] text-stone-400 font-mono">Theme: ${theme.name}</span>
+          </div>
+
+          ${img ? `
+            <div class="h-32 rounded-xl overflow-hidden mb-3 border border-stone-200">
+              <img src="${escapeHtml(img)}" alt="Preview" class="w-full h-full object-cover">
+            </div>
+          ` : ''}
+
+          <h4 class="font-serif text-lg font-bold ${textColor} leading-tight mb-1">
+            ${escapeHtml(title)}
+          </h4>
+          <p class="text-xs ${mutedColor} line-clamp-2 mb-4 leading-relaxed">
+            ${escapeHtml(desc)}
+          </p>
+
+          <div class="flex items-baseline justify-between pt-3 border-t border-stone-200/40">
+            <div>
+              <span class="text-xs line-through text-stone-400 mr-2">R${orig}</span>
+              <span class="text-2xl font-black font-serif ${textColor}">R${spec}</span>
+            </div>
+            ${savings > 0 ? `
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500 text-white">Save R${savings}</span>
+            ` : ''}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-200/30">
+            <div class="w-full py-2 rounded-xl bg-[#25D366] text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 shadow-sm">
+              <span>Order on WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('specialLivePreviewContainer').innerHTML = previewHtml;
+    };
+
+    window.handleSaveSpecial = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('specialId').value;
+      const title = document.getElementById('specialTitle').value.trim();
+      const desc = document.getElementById('specialDescription').value.trim();
+      const orig = parseFloat(document.getElementById('specialOrigPrice').value) || 0;
+      const spec = parseFloat(document.getElementById('specialPrice').value) || 0;
+      const badge = document.getElementById('specialBadge').value.trim();
+      const theme = document.getElementById('specialTheme').value;
+      const start = document.getElementById('specialStartDate').value;
+      const end = document.getElementById('specialEndDate').value || null;
+      const img = document.getElementById('specialImageUrl').value.trim();
+      const isActive = document.getElementById('specialIsActive').checked;
+
+      const adminEmail = window.appState.user ? window.appState.user.email : "owner@coffeebrew.co.za";
+
+      const payload = {
+        title,
+        description: desc,
+        original_price: orig,
+        special_price: spec,
+        badge,
+        theme,
+        start_date: start,
+        end_date: end,
+        image_url: img,
+        is_active: isActive
+      };
+      if (id) payload.id = id;
+
+      const res = await saveSpecial(payload, adminEmail);
+      if (!res.error) {
+        showToast("Special Promotion Saved", `"${title}" is now live on customer phones.`);
+        closeSpecialModal();
+        await loadAllData();
+      } else {
+        alert("Failed to save special: " + res.error.message);
+      }
+    };
+
+    window.confirmDeleteSpecial = function(id, title) {
+      window.appState.pendingDelete = { type: 'special', id, name: title };
+      document.getElementById('deleteConfirmPrompt').textContent = `Are you sure you want to permanently delete special "${title}"?`;
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    };
+
+    // -------------------------------------------------------------------------
+    // SETTINGS FORM HANDLER
+    // -------------------------------------------------------------------------
+    function populateSettingsForm() {
+      const s = window.appState.siteSettings;
+      if (!s) return;
+
+      document.getElementById('settingBusinessName').value = s.business_name || 'COFFEE BREW';
+      document.getElementById('settingTagline').value = s.tagline || 'MORE THAN JUST COFFEE';
+      document.getElementById('settingPhoneDisplay').value = s.phone_display || '06 786 34567';
+      document.getElementById('settingWhatsappNumber').value = s.whatsapp_number || '27678634567';
+      document.getElementById('settingInstagramHandle').value = s.instagram_handle || '@coffeebrew_1';
+      document.getElementById('settingInstagramUrl').value = s.instagram_url || 'https://www.instagram.com/coffeebrew_1/';
+      document.getElementById('settingAddressLine').value = s.address_line || 'Shop 4, 21 The Avenue East, Isipingo Beach';
+
+      // Parse opening hours
+      if (s.opening_hours && Array.isArray(s.opening_hours)) {
+        s.opening_hours.forEach(oh => {
+          if (oh.days && oh.days.includes('Mon')) document.getElementById('hoursMonThu').value = oh.hours;
+          if (oh.days && oh.days.includes('Fri')) document.getElementById('hoursFriSat').value = oh.hours;
+          if (oh.days && oh.days.includes('Sun')) document.getElementById('hoursSun').value = oh.hours;
+        });
+      }
+    }
+
+    window.handleSaveSettings = async function(e) {
+      e.preventDefault();
+      const adminEmail = window.appState.user ? window.appState.user.email : "owner@coffeebrew.co.za";
+
+      const openingHours = [
+        { days: "Mon – Thu", hours: document.getElementById('hoursMonThu').value.trim(), display: "7am – 7pm" },
+        { days: "Fri – Sat", hours: document.getElementById('hoursFriSat').value.trim(), display: "8am – 8pm" },
+        { days: "Sunday", hours: document.getElementById('hoursSun').value.trim(), display: "9am – 6pm" }
+      ];
+
+      const payload = {
+        business_name: document.getElementById('settingBusinessName').value.trim(),
+        tagline: document.getElementById('settingTagline').value.trim(),
+        phone_display: document.getElementById('settingPhoneDisplay').value.trim(),
+        whatsapp_number: document.getElementById('settingWhatsappNumber').value.trim(),
+        instagram_handle: document.getElementById('settingInstagramHandle').value.trim(),
+        instagram_url: document.getElementById('settingInstagramUrl').value.trim(),
+        address_line: document.getElementById('settingAddressLine').value.trim(),
+        opening_hours: openingHours
+      };
+
+      const res = await updateSiteSettings(payload, adminEmail);
+      if (!res.error) {
+        showToast("Settings Updated", "Store details & opening hours updated across all devices.");
+        await loadAllData();
+      } else {
+        alert("Failed to update settings: " + res.error.message);
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // REALTIME SUBSCRIPTION
+    // -------------------------------------------------------------------------
+    function setupRealtimeListeners() {
+      subscribeToRealtimeChanges({
+        onStatusChange: (status) => {
+          checkConnectionBadge();
+        },
+        onMenuItemChange: (payload) => {
+          console.log("[Admin] Realtime menu update received:", payload);
+          showToast("Live Sync", "Menu item changed from another device.");
+          loadAllData();
+        },
+        onSpecialChange: (payload) => {
+          console.log("[Admin] Realtime specials update received:", payload);
+          showToast("Live Sync", "Specials updated from another device.");
+          loadAllData();
+        },
+        onSettingsChange: (payload) => {
+          console.log("[Admin] Realtime settings update received:", payload);
+          showToast("Live Sync", "Website settings updated from another device.");
+          loadAllData();
+        },
+        onActivityChange: (payload) => {
+          loadAllData();
+        },
+        onRefetch: () => {
+          loadAllData();
+        }
+      });
+    }
+
+    window.triggerManualRefresh = async function() {
+      showToast("Syncing Database", "Fetching fresh data from Supabase...");
+      await loadAllData();
+      await checkConnectionBadge();
+    };
+
+    // -------------------------------------------------------------------------
+    // DELETE MODAL HANDLER
+    // -------------------------------------------------------------------------
+    document.getElementById('deleteConfirmActionBtn').addEventListener('click', async () => {
+      const del = window.appState.pendingDelete;
+      if (!del) return;
+
+      const adminEmail = window.appState.user ? window.appState.user.email : "owner@coffeebrew.co.za";
+
+      if (del.type === 'item') {
+        const res = await deleteMenuItem(del.id, del.name, adminEmail);
+        if (!res.error) {
+          showToast("Deleted", `${del.name} removed successfully.`);
+        }
+      } else if (del.type === 'special') {
+        const res = await deleteSpecial(del.id, del.name, adminEmail);
+        if (!res.error) {
+          showToast("Deleted", `Special "${del.name}" removed successfully.`);
+        }
+      }
+
+      closeDeleteModal();
+      await loadAllData();
+    });
+
+    window.closeDeleteModal = function() {
+      window.appState.pendingDelete = null;
+      document.getElementById('deleteConfirmModal').classList.add('hidden');
+    };
+
+    // -------------------------------------------------------------------------
+    // SUPABASE CONFIG MODAL
+    // -------------------------------------------------------------------------
+    window.openSupabaseConfigModal = function() {
+      const active = getActiveSupabaseConfig();
+      document.getElementById('inputSupabaseUrl').value = active.url || '';
+      document.getElementById('inputSupabaseKey').value = active.anonKey || '';
+      document.getElementById('supabaseConfigModal').classList.remove('hidden');
+      checkConnectionNow();
+    };
+
+    window.closeSupabaseConfigModal = function() {
+      document.getElementById('supabaseConfigModal').classList.add('hidden');
+    };
+
+    window.checkConnectionNow = async function() {
+      const statusBox = document.getElementById('dbTestStatus');
+      statusBox.innerHTML = `<span>Checking connection to Supabase...</span>`;
+      const res = await testConnection();
+      if (res.connected) {
+        statusBox.className = "p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between";
+        statusBox.innerHTML = `<span>✓ ${res.message}</span><button type="button" onclick="checkConnectionNow()" class="font-bold underline">Re-check</button>`;
+      } else {
+        statusBox.className = "p-3 rounded-xl text-xs bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-between";
+        statusBox.innerHTML = `<span>● ${res.message}</span><button type="button" onclick="checkConnectionNow()" class="font-bold underline">Retry</button>`;
+      }
+    };
+
+    window.saveSupabaseSettings = async function() {
+      const url = document.getElementById('inputSupabaseUrl').value.trim();
+      const key = document.getElementById('inputSupabaseKey').value.trim();
+
+      saveSupabaseConfig(url, key);
+      await reconfigureSupabase(url, key);
+      await checkConnectionBadge();
+      showToast("Supabase Configured", "Re-connecting with your project credentials...");
+      closeSupabaseConfigModal();
+      await loadAllData();
+      setupRealtimeListeners();
+    };
+
+    window.resetToDemoMode = async function() {
+      clearSupabaseConfig();
+      await reconfigureSupabase(null, null);
+      await checkConnectionBadge();
+      showToast("Demo Mode Active", "Switched back to local demo storage.");
+      closeSupabaseConfigModal();
+      await loadAllData();
+    };
+
+    // -------------------------------------------------------------------------
+    // TAB SWITCHING
+    // -------------------------------------------------------------------------
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('border-[#465333]', 'text-[#465333]');
+        btn.classList.add('border-transparent', 'text-stone-600');
+      });
+
+      const targetTab = document.getElementById(`tab-${tabName}`);
+      const targetBtn = document.getElementById(`tabBtn-${tabName}`);
+
+      if (targetTab) targetTab.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.remove('border-transparent', 'text-stone-600');
+        targetBtn.classList.add('border-[#465333]', 'text-[#465333]');
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // UTILITY: TOAST NOTIFICATIONS & HTML ESCAPING
+    // -------------------------------------------------------------------------
+    function showToast(title, message) {
+      const toast = document.getElementById('toastNotification');
+      const titleEl = document.getElementById('toastTitle');
+      const msgEl = document.getElementById('toastMessage');
+
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Start App on page load
+    window.addEventListener('DOMContentLoaded', initAdmin);
+  </script>
+
+</body>
+</html>

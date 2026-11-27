@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Coffee Brew | More Than Just Coffee | Isipingo Beach Cafe</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Coffee Brew in Isipingo Beach, KwaZulu-Natal. More than just coffee: freshly brewed artisan coffee, freezos, milkshakes, bubble waffles, 100% beef burgers, toasted sandwiches and hot puff pies.">
+  <meta name="keywords" content="Coffee Brew, Coffee Brew Isipingo Beach, Coffee Shop Isipingo Beach, Cafe KwaZulu-Natal, Durban Coffee, Bubble Waffles, Gourmet Burgers, Freezos, Milkshakes, Halal Friendly Cafe">
+  <meta name="author" content="Coffee Brew">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#465333">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Coffee Brew | More Than Just Coffee | Isipingo Beach">
+  <meta property="og:description" content="From freshly brewed coffee to delicious burgers, waffles, milkshakes and sweet treats, discover something worth coming back for.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:image" content="./images/coffee-brew-storefront.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS CDN (v2) for Realtime Multi-Device Sync -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#F7F1E5',
+              olive: '#465333',
+              oliveDark: '#313b24',
+              oliveLight: '#596a42',
+              charcoal: '#171714',
+              muted: '#5c5c54',
+              beige: '#E8DDC9',
+              beigeLight: '#F2ECE0',
+              cardWhite: '#FFFFFF',
+              whatsapp: '#25D366'
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./src/styles/main.css">
+
+  <!-- Structured Data JSON-LD (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Coffee Brew",
+    "image": "./images/coffee-brew-storefront.jpg",
+    "description": "More than just coffee. Artisan coffee, freezos, boba, milkshakes, gourmet burgers, bubble waffles, toasted sandwiches and hot puff pies in Isipingo Beach, KwaZulu-Natal.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop 4, 21 The Avenue East",
+      "addressLocality": "Isipingo Beach",
+      "addressRegion": "KwaZulu-Natal",
+      "addressCountry": "ZA"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -29.9905904,
+      "longitude": 30.9432587
+    },
+    "telephone": "+27678634567",
+    "priceRange": "$",
+    "servesCuisine": ["Coffee", "Cafe", "Burgers", "Waffles", "Beverages", "Bakery", "Sandwiches", "Pies"],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "07:00",
+        "closes": "19:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Styling to match the original Coffee Brew printed menu frames */
+    .menu-board-frame {
+      background: #FFFFFF;
+      border: 2px solid #E8DDC9;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px -5px rgba(23, 23, 20, 0.06);
+    }
+    .menu-section-card {
+      border: 1.5px solid #E8DDC9;
+      border-radius: 18px;
+      background: #FFFDF9;
+      transition: all 0.25s ease;
+    }
+    .menu-section-card:hover {
+      border-color: #465333;
+      box-shadow: 0 6px 20px -3px rgba(70, 83, 51, 0.08);
+    }
+    .item-row {
+      border-bottom: 1px dashed #E8DDC9;
+      transition: background-color 0.2s ease;
+    }
+    .item-row:last-child {
+      border-bottom: none;
+    }
+    .item-row:hover {
+      background-color: #F7F1E5;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F1E5] text-[#171714] font-sans antialiased selection:bg-[#465333] selection:text-white">
+
+  <!-- =========================================================================
+       TOP ANNOUNCEMENT & LIVE HOURS BAR
+       ========================================================================= -->
+  <aside aria-label="Announcement & Opening Hours" class="bg-[#465333] text-[#F7F1E5] text-xs py-2 px-4 border-b border-[#313b24]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span id="liveStatusBadge" class="inline-flex items-center">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 bg-emerald-900/40 border border-emerald-600/30 px-2 py-0.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse"></span>
+            <span>Checking Cafe Hours...</span>
+          </span>
+        </span>
+        <span class="hidden md:inline text-white/50">&bull;</span>
+        <span class="hidden md:flex items-center gap-1 text-white/80">
+          <svg class="w-3.5 h-3.5 text-[#E8DDC9]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Shop 4, 21 The Avenue East, Isipingo Beach</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs ml-auto">
+        <a href="https://wa.me/27678634567" target="_blank" rel="noopener noreferrer" class="hover:text-white flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+          <span class="font-medium">06 786 34567</span>
+        </a>
+        <span class="text-white/40">|</span>
+        <a href="https://www.instagram.com/coffeebrew_1/" target="_blank" rel="noopener noreferrer" class="hover:text-white flex items-center gap-1 transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#E8DDC9]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span class="font-medium">@coffeebrew_1</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MAIN NAVIGATION BAR
+       ========================================================================= -->
+  <header id="mainHeader" class="sticky top-0 z-40 transition-all duration-300 py-3 sm:py-4 px-4 sm:px-8 border-b border-transparent bg-[#F7F1E5]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand Logo Treatment -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1">
+            <span class="font-serif-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#171714]">C</span>
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#171714]" viewBox="0 0 32 32" fill="none">
+              <path d="M13 5C11 8 14 10 12 13" stroke="#465333" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 4C16 7 20 9 18 13" stroke="#465333" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 14H23V21C23 24.5 20 27 15 27C10 27 7 24.5 7 21V14Z" fill="#171714"/>
+              <path d="M23 16H25C26.5 16 28 17.5 28 19C28 20.5 26.5 22 25 22H22.5" stroke="#171714" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M6 29H24" stroke="#465333" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="font-serif-display font-extrabold text-2xl sm:text-3xl tracking-wide text-[#171714]">FFEE BREW</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="h-[1px] w-4 bg-[#E8DDC9]"></span>
+            <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] text-[#465333] uppercase">MORE THAN JUST COFFEE</span>
+            <span class="h-[1px] w-4 bg-[#E8DDC9]"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold tracking-wide text-stone-700">
+        <a href="#home" class="hover:text-[#465333] transition-colors">Home</a>
+        <a href="#specials" class="hover:text-[#465333] transition-colors font-bold text-[#465333] flex items-center gap-1.5">
+          <span>Specials</span>
+          <span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span>
+        </a>
+        <a href="#menu" class="hover:text-[#465333] transition-colors flex items-center gap-1.5">
+          <span>Full Menu</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-[#465333] text-white font-bold">48 Items</span>
+        </a>
+        <a href="#about" class="hover:text-[#465333] transition-colors">About Us</a>
+        <a href="#gallery" class="hover:text-[#465333] transition-colors">Food Gallery</a>
+        <a href="#contact" class="hover:text-[#465333] transition-colors">Location & Hours</a>
+      </nav>
+
+      <!-- Right Action Area -->
+      <div class="flex items-center gap-3">
+        <a 
+          href="https://wa.me/27678634567?text=Hi%20Coffee%20Brew%2C%20I%20would%20like%20to%20place%20an%20order." 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="btn-whatsapp hidden sm:inline-flex px-4 py-2.5 rounded-full text-xs uppercase tracking-wider font-bold shadow-sm"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+          <span>Order on WhatsApp</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button 
+          id="mobileMenuOpenBtn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-lg bg-white border border-[#E8DDC9] text-stone-800 hover:bg-stone-50"
+          aria-label="Open Navigation Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/60 z-50 backdrop-blur-xs hidden transition-opacity duration-300"></div>
+
+  <!-- Mobile Slide-out Navigation Drawer -->
+  <div id="mobileMenuDrawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#F7F1E5] z-50 shadow-2xl p-6 flex flex-col justify-between translate-x-full transition-transform duration-300 ease-in-out border-l border-[#E8DDC9]">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-[#E8DDC9]">
+        <div class="flex items-center gap-1.5 font-serif-display font-bold text-xl text-[#171714]">
+          <span>COFFEE BREW</span>
+        </div>
+        <button id="mobileMenuCloseBtn" type="button" class="p-2 text-stone-500 hover:text-stone-800" aria-label="Close Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-4 mt-6 text-base font-semibold text-stone-800">
+        <a href="#home" class="py-2 px-3 rounded-lg hover:bg-white transition-colors">Home</a>
+        <a href="#specials" class="py-2 px-3 rounded-lg hover:bg-white transition-colors flex items-center justify-between font-bold text-[#465333]">
+          <span>Today's Specials & Deals</span>
+          <span class="text-xs bg-amber-500 text-white px-2 py-0.5 rounded-full font-bold">Hot</span>
+        </a>
+        <a href="#menu" class="py-2 px-3 rounded-lg hover:bg-white transition-colors flex items-center justify-between">
+          <span>Full Menu (All 48 Items)</span>
+          <span class="text-xs bg-[#465333] text-white px-2 py-0.5 rounded-full font-bold">48 Items</span>
+        </a>
+        <a href="#about" class="py-2 px-3 rounded-lg hover:bg-white transition-colors">About Us</a>
+        <a href="#gallery" class="py-2 px-3 rounded-lg hover:bg-white transition-colors">Food Gallery</a>
+        <a href="#contact" class="py-2 px-3 rounded-lg hover:bg-white transition-colors">Location & Hours</a>
+      </nav>
+    </div>
+
+    <div class="space-y-4 pt-6 border-t border-[#E8DDC9]">
+      <a 
+        href="https://wa.me/27678634567?text=Hi%20Coffee%20Brew%2C%20I%20would%20like%20to%20order." 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="btn-whatsapp w-full py-3 rounded-xl text-center text-xs uppercase tracking-wider font-bold shadow-sm"
+      >
+        <span>Order on WhatsApp (06 786 34567)</span>
+      </a>
+
+      <div class="text-xs text-stone-600 bg-white/70 p-3 rounded-xl border border-[#E8DDC9]">
+        <div class="font-bold text-[#465333] mb-1">Trading Hours:</div>
+        <div>Mon–Thu: 7am–7pm</div>
+        <div>Fri–Sat: 8am–8pm</div>
+        <div>Sun: 9am–6pm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HERO SECTION (Featuring Real Photos)
+       ========================================================================= -->
+  <section id="home" class="relative pt-6 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Column: Editorial Headline & Actions -->
+        <div class="lg:col-span-7 flex flex-col items-start z-10">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#465333]/10 border border-[#465333]/20 text-[#465333] text-xs font-bold tracking-wider uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#465333]"></span>
+            <span>Shop 4, 21 The Avenue East, Isipingo Beach</span>
+          </div>
+
+          <h1 class="font-serif-display text-4xl sm:text-6xl xl:text-7xl font-extrabold text-[#171714] tracking-tight leading-[1.08] mb-6">
+            MORE THAN JUST COFFEE<span class="text-[#465333]">.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#5c5c54] max-w-xl leading-relaxed mb-8">
+            From freshly brewed coffee to delicious burgers, waffles, milkshakes and sweet treats, discover something worth coming back for.
+          </p>
+
+          <!-- Authentic Brand Phrases Ribbon -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-9 text-xs sm:text-sm font-serif-body italic text-[#465333]">
+            <span class="flex items-center gap-1.5 font-bold">
+              <span class="text-[#465333]">&bull;</span> Chill. Sip. Repeat.
+            </span>
+            <span class="text-[#E8DDC9]">&bull;</span>
+            <span class="flex items-center gap-1.5 font-bold">
+              <span class="text-[#465333]">&bull;</span> Good drinks, brighter days.
+            </span>
+            <span class="text-[#E8DDC9]">&bull;</span>
+            <span class="flex items-center gap-1.5 font-bold">
+              <span class="text-[#465333]">&bull;</span> Great food, better company.
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
+            <a 
+              href="#menu" 
+              class="btn-primary px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider text-center shadow-md hover:shadow-lg"
+            >
+              <span>Explore Our Menu</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+
+            <a 
+              href="https://wa.me/27678634567?text=Hi%20Coffee%20Brew%2C%20I%20would%20like%20to%20order." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-whatsapp px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider text-center shadow-md hover:shadow-lg"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Badges Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[#E8DDC9] w-full">
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#171714] font-serif-display">10 Categories</div>
+              <div class="text-xs text-stone-500 font-medium">All 48 Items Below</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#171714] font-serif-display">1-Click Order</div>
+              <div class="text-xs text-stone-500 font-medium">Auto-types into WhatsApp</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#171714] font-serif-display">R10 – R65</div>
+              <div class="text-xs text-stone-500 font-medium">Honest In-Store Prices</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#171714] font-serif-display">7 Days</div>
+              <div class="text-xs text-stone-500 font-medium">Open Mon – Sun</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Real Photos Showcase -->
+        <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-[#E8DDC9] shadow-2xl bg-white aspect-4/3 sm:aspect-square lg:aspect-4/3">
+            <img 
+              src="./images/coffee-brew-storefront.jpg" 
+              alt="Coffee Brew Cafe Storefront in Isipingo Beach" 
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#465333] text-white mb-2">
+                Authentic Storefront
+              </span>
+              <h3 class="font-serif-display text-2xl sm:text-3xl font-bold leading-tight">
+                Welcome to Coffee Brew
+              </h3>
+              <p class="text-xs text-white/80 mt-1 font-light">
+                Shop 4, 21 The Avenue East, Isipingo Beach &bull; Est. 2021
+              </p>
+            </div>
+          </div>
+
+          <div class="absolute -top-6 -right-3 sm:-right-6 w-44 sm:w-52 p-2.5 rounded-2xl bg-white border border-[#E8DDC9] shadow-xl hidden sm:block">
+            <div class="h-28 rounded-xl overflow-hidden mb-2">
+              <img src="./images/gourmet-toasted-sandwiches.jpg" alt="Our Gourmet Toasted Sandwiches" class="w-full h-full object-cover"/>
+            </div>
+            <div class="text-[11px] font-bold text-stone-800 leading-tight">Toasted Sandwiches</div>
+            <div class="text-[10px] text-[#465333] font-bold">Steak, Chicken Mayo & Chip</div>
+          </div>
+
+          <div class="absolute -bottom-6 -left-3 sm:-left-6 w-44 sm:w-48 p-2.5 rounded-2xl bg-white border border-[#E8DDC9] shadow-xl">
+            <div class="flex items-center gap-2.5">
+              <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0">
+                <img src="./images/fresh-puff-pies.jpg" alt="Freshly baked puff pies" class="w-full h-full object-cover"/>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold text-stone-800 leading-tight">Fresh Puff Pies</div>
+                <div class="text-[10px] text-stone-500">Baked Hot Daily</div>
+                <div class="text-[11px] text-[#465333] font-extrabold">R30 Each</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       AUTHENTIC MENU ARTWORK VERIFICATION BANNER
+       ========================================================================= -->
+  <section class="py-10 bg-white border-y border-[#E8DDC9]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#465333] mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Verified Source of Truth</span>
+          </div>
+          <h2 class="font-serif-display text-2xl font-bold text-[#171714]">
+            Authentic In-Store Menu Artworks & Prices
+          </h2>
+          <p class="text-xs sm:text-sm text-[#5c5c54] mt-0.5">
+            Every category, item and South African Rand (R) price is 100% faithful to our original printed cafe menus.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button 
+            type="button" 
+            onclick="openLightboxBySrc('./images/original-menu-drinks.webp', 'Original Drinks Menu Artwork', 'Verified Drinks Menu')" 
+            class="px-4 py-2 rounded-xl border border-[#E8DDC9] bg-[#F7F1E5] hover:bg-[#E8DDC9] text-xs font-bold text-stone-800 transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-[#465333]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>Inspect Drinks Menu Artwork</span>
+          </button>
+          <button 
+            type="button" 
+            onclick="openLightboxBySrc('./images/original-menu-food.webp', 'Original Food Menu Artwork', 'Verified Food Menu')" 
+            class="px-4 py-2 rounded-xl border border-[#E8DDC9] bg-[#F7F1E5] hover:bg-[#E8DDC9] text-xs font-bold text-stone-800 transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-[#465333]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>Inspect Food Menu Artwork</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SPECIALS & PROMOTIONS SECTION
+       Synchronized in Real-Time via Supabase across all customer devices
+       Features 7 curated decorative themes with 1-click WhatsApp auto-typing
+       ========================================================================= -->
+  <section id="specials" class="py-16 sm:py-20 px-4 sm:px-8 bg-[#FDFBF7] border-t border-[#E8DDC9]">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#465333] text-[#F7F1E5] mb-3 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+          <span>Chef's Active Specials & Combos</span>
+        </div>
+        <h2 class="font-serif-display text-3xl sm:text-5xl font-extrabold text-[#171714] tracking-tight">
+          SPECIALS & PROMOTIONS
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
+          Exclusive meal combos, breakfast pairings and loaded desserts at promotional prices. Tap any special to auto-fill your WhatsApp order instantly.
+        </p>
+      </div>
+
+      <!-- Live Specials Grid Container -->
+      <div id="liveSpecialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        
+        <!-- Special Card 1: Morning Brew & Toasted Croissant (Classic Cream Theme) -->
+        <div class="special-card rounded-3xl border-2 border-[#465333] bg-[#FFFDF9] p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden" data-special-id="11111111-1111-1111-1111-111111111111">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#E8DDC9] text-[#465333]">
+                Morning Special
+              </span>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                Save R12
+              </span>
+            </div>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4 border border-[#E8DDC9] shadow-xs">
+              <img src="./images/coffee-brew-storefront.jpg" alt="Morning Brew & Toasted Croissant" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-[#171714] leading-tight mb-2">
+              Morning Brew & Toasted Croissant
+            </h3>
+            <p class="text-xs text-stone-600 leading-relaxed mb-4">
+              Start your morning right with a Medium Cappuccino and a golden toasted butter croissant or fresh bakery muffin.
+            </p>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between pt-3 border-t border-[#E8DDC9] mb-4">
+              <div>
+                <span class="text-xs line-through text-stone-400 mr-2">R50</span>
+                <span class="text-3xl font-black font-serif-display text-[#171714]">R38</span>
+              </div>
+              <span class="text-xs font-bold text-[#465333]">Available Daily</span>
+            </div>
+            <button 
+              type="button" 
+              onclick="quickOrder('Morning Brew & Toasted Croissant Special (R38)')" 
+              class="w-full btn-whatsapp py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2"
+            >
+              <span>Order Special on WhatsApp</span>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Card 2: Weekend Burger Happiness Combo (Weekend Special Theme) -->
+        <div class="special-card rounded-3xl border-2 border-[#D96B27] bg-[#FFF9F2] p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden" data-special-id="22222222-2222-2222-2222-222222222222">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#FFE2CF] text-[#963F0B]">
+                Weekend Special
+              </span>
+              <span class="text-[10px] font-bold text-white bg-[#D96B27] px-2.5 py-0.5 rounded-full">
+                Save R20
+              </span>
+            </div>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4 border border-[#FFE2CF] shadow-xs">
+              <img src="./images/gourmet-toasted-sandwiches.jpg" alt="Weekend Burger Happiness Combo" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-[#171714] leading-tight mb-2">
+              Weekend Burger Happiness Combo
+            </h3>
+            <p class="text-xs text-stone-700 leading-relaxed mb-4">
+              100% Pure Beef Burger or Crumbed Chicken Burger served with hot golden chips and a 350ml Iced Coffee.
+            </p>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between pt-3 border-t border-[#FFE2CF] mb-4">
+              <div>
+                <span class="text-xs line-through text-stone-400 mr-2">R95</span>
+                <span class="text-3xl font-black font-serif-display text-[#963F0B]">R75</span>
+              </div>
+              <span class="text-xs font-bold text-[#D96B27]">Weekend Favourite</span>
+            </div>
+            <button 
+              type="button" 
+              onclick="quickOrder('Weekend Burger Happiness Combo Special (R75)')" 
+              class="w-full btn-whatsapp py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2"
+            >
+              <span>Order Special on WhatsApp</span>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Card 3: Loaded Nutella Waffle & Thick Shake (Festive Special Theme) -->
+        <div class="special-card rounded-3xl border-2 border-[#A32244] bg-[#FFF5F7] p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden" data-special-id="33333333-3333-3333-3333-333333333333">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#FAD1DB] text-[#6D112B]">
+                Sweet Treat Duo
+              </span>
+              <span class="text-[10px] font-bold text-white bg-[#A32244] px-2.5 py-0.5 rounded-full">
+                Save R20
+              </span>
+            </div>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4 border border-[#FAD1DB] shadow-xs">
+              <img src="./images/dessert-icecream-cups.jpg" alt="Loaded Nutella Waffle & Thick Shake" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-[#171714] leading-tight mb-2">
+              Loaded Nutella Waffle & Thick Shake
+            </h3>
+            <p class="text-xs text-stone-700 leading-relaxed mb-4">
+              Our famous warm Nutella Brownie bubble waffle paired with a creamy handcrafted thick milkshake of your choice.
+            </p>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between pt-3 border-t border-[#FAD1DB] mb-4">
+              <div>
+                <span class="text-xs line-through text-stone-400 mr-2">R105</span>
+                <span class="text-3xl font-black font-serif-display text-[#6D112B]">R85</span>
+              </div>
+              <span class="text-xs font-bold text-[#A32244]">Dessert Combo</span>
+            </div>
+            <button 
+              type="button" 
+              onclick="quickOrder('Loaded Nutella Waffle & Thick Shake Special (R85)')" 
+              class="w-full btn-whatsapp py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2"
+            >
+              <span>Order Special on WhatsApp</span>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       COMPLETE DIGITAL MENU SECTION - FULLY EMBEDDED IN STATIC HTML
+       Matches original Coffee Brew menu artwork layout
+       Every item has 1-click WhatsApp auto-typing
+       ========================================================================= -->
+  <section id="menu" class="py-16 sm:py-24 px-4 sm:px-8 bg-white border-t border-[#E8DDC9]">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#465333] block mb-2">
+          Full Digital Menu
+        </span>
+        <h2 class="font-serif-display text-3xl sm:text-5xl font-extrabold text-[#171714] tracking-tight">
+          MORE THAN JUST COFFEE
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
+          The complete Coffee Brew menu is laid out below. Select any item or size to automatically format and send your order through WhatsApp.
+        </p>
+        <div class="mt-4 flex items-center justify-center gap-2 text-xs font-bold text-[#465333]">
+          <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+          <span>Tap any green WhatsApp button to order that item instantly</span>
+        </div>
+      </div>
+
+      <!-- Quick Category Jump Navigation -->
+      <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-y border-[#E8DDC9]/70 mb-10 overflow-x-auto scrollbar-none">
+        <div class="flex items-center gap-2 justify-start min-w-max">
+          <a href="#board-drinks" class="px-4 py-2 rounded-full text-xs font-bold bg-[#465333] text-white shadow-xs hover:bg-[#313b24] transition-colors">
+            ☕ Drinks Menu
+          </a>
+          <a href="#sec-hot-drinks" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Hot Drinks
+          </a>
+          <a href="#sec-cold-drinks" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Cold Drinks & Freezos
+          </a>
+          <a href="#sec-shakes-boba" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Shakes & Boba
+          </a>
+          <a href="#sec-specialty-drinks" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Specialty Drinks
+          </a>
+          <a href="#board-food" class="px-4 py-2 rounded-full text-xs font-bold bg-[#465333] text-white shadow-xs hover:bg-[#313b24] transition-colors ml-2">
+            🍔 Food & Bakery
+          </a>
+          <a href="#sec-burgers-chicken" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Burgers & Chicken
+          </a>
+          <a href="#sec-sandwiches" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Sandwiches
+          </a>
+          <a href="#sec-pies" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Pies
+          </a>
+          <a href="#sec-savouries" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Savouries
+          </a>
+          <a href="#sec-waffles" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Bubble Waffles
+          </a>
+          <a href="#sec-baking" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F1E5] text-stone-700 border border-[#E8DDC9] hover:bg-[#E8DDC9]">
+            Baking & Cakes
+          </a>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           MENU BOARD 1: DRINKS (Faithful reproduction of Menu Artwork 1)
+           ===================================================================== -->
+      <div id="board-drinks" class="menu-board-frame p-6 sm:p-8 mb-16 bg-[#FDFBF7]">
+        <div class="text-center pb-6 mb-8 border-b-2 border-[#465333]">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#465333]">Coffee Brew In-Store Menu</span>
+          <h3 class="font-serif-display text-3xl sm:text-4xl font-extrabold text-[#171714] mt-1">
+            DRINKS & BEVERAGES
+          </h3>
+          <p class="text-xs text-stone-500 font-serif-body italic mt-1">Chill &bull; Sip &bull; Repeat</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Column 1: HOT DRINKS -->
+          <div id="sec-hot-drinks" class="menu-section-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-2xl font-black text-[#171714]">HOT DRINKS</h4>
+                <div class="text-[11px] text-stone-600 font-semibold mt-0.5">Small 250 ml &bull; Medium 350 ml &bull; Large 500 ml</div>
+                <div class="flex justify-between text-xs font-bold text-[#465333] mt-2 pt-1 border-t border-[#E8DDC9]">
+                  <span>Item</span>
+                  <span class="space-x-4">
+                    <span>S</span>
+                    <span>M</span>
+                    <span>L</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Hot Drink Rows -->
+              <div class="space-y-1">
+                <!-- Cappuccino -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1">
+                    <span class="font-bold text-sm text-stone-900 block">Cappuccino</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Cappuccino (Small 250ml - R25)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors" title="Order Small on WhatsApp">R25</button>
+                    <button type="button" onclick="quickOrder('Cappuccino (Medium 350ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors" title="Order Medium on WhatsApp">R30</button>
+                    <button type="button" onclick="quickOrder('Cappuccino (Large 500ml - R35)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors" title="Order Large on WhatsApp">R35</button>
+                  </div>
+                </div>
+
+                <!-- Americano -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Americano</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Americano (Small 250ml - R20)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R20</button>
+                    <button type="button" onclick="quickOrder('Americano (Medium 350ml - R25)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R25</button>
+                    <button type="button" onclick="quickOrder('Americano (Large 500ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                  </div>
+                </div>
+
+                <!-- Latte -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Latte</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Latte (Small 250ml - R22)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R22</button>
+                    <button type="button" onclick="quickOrder('Latte (Medium 350ml - R27)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R27</button>
+                    <button type="button" onclick="quickOrder('Latte (Large 500ml - R32)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R32</button>
+                  </div>
+                </div>
+
+                <!-- Café mocha -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Café mocha</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Café mocha (Small 250ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Café mocha (Medium 350ml - R35)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R35</button>
+                    <button type="button" onclick="quickOrder('Café mocha (Large 500ml - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                </div>
+
+                <!-- Nutella mocha -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Nutella mocha</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                    <button type="button" onclick="quickOrder('Nutella mocha (Medium 350ml - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                    <button type="button" onclick="quickOrder('Nutella mocha (Large 500ml - R45)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R45</button>
+                  </div>
+                </div>
+
+                <!-- Flat white -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Flat white</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Flat white (Small 250ml - R35)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R35</button>
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                  </div>
+                </div>
+
+                <!-- Cortado -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Cortado</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Cortado (Small 250ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                  </div>
+                </div>
+
+                <!-- Hot chocolate -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Hot chocolate</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Hot chocolate (Small 250ml - R25)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R25</button>
+                    <button type="button" onclick="quickOrder('Hot chocolate (Medium 350ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Hot chocolate (Large 500ml - R35)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R35</button>
+                  </div>
+                </div>
+
+                <!-- White hot chocolate -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">White hot chocolate</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('White hot chocolate (Small 250ml - R25)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R25</button>
+                    <button type="button" onclick="quickOrder('White hot chocolate (Medium 350ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('White hot chocolate (Large 500ml - R35)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R35</button>
+                  </div>
+                </div>
+
+                <!-- Chai latte -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Chai latte</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Chai latte (Small 250ml - R25)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R25</button>
+                    <button type="button" onclick="quickOrder('Chai latte (Medium 350ml - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Chai latte (Large 500ml - R35)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R35</button>
+                  </div>
+                </div>
+
+                <!-- Tea -->
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Tea</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                    <button type="button" onclick="quickOrder('Tea (Medium - R15)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R15</button>
+                    <span class="w-8 text-center text-stone-300 font-bold">&ndash;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extras Box -->
+            <div class="mt-6 p-3 rounded-xl bg-[#F7F1E5] border border-[#E8DDC9] text-center text-xs font-bold text-stone-800">
+              <span class="cursor-pointer hover:text-[#465333]" onclick="quickOrder('Coffee with Extra espresso shot (+R15)')">Extra espresso shot R15</span>
+              <span class="text-stone-400 mx-2">|</span>
+              <span class="cursor-pointer hover:text-[#465333]" onclick="quickOrder('Coffee with Flavour syrup (+R10)')">Flavour syrup R10</span>
+            </div>
+          </div>
+
+          <!-- Column 2: COLD DRINKS & FREEZOS -->
+          <div id="sec-cold-drinks" class="menu-section-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-2xl font-black text-[#171714]">COLD DRINKS & FREEZOS</h4>
+                <div class="text-[11px] text-stone-600 font-semibold mt-0.5">Blended over ice</div>
+                <div class="flex justify-between text-xs font-bold text-[#465333] mt-2 pt-1 border-t border-[#E8DDC9]">
+                  <span>Item</span>
+                  <span class="space-x-4">
+                    <span>M</span>
+                    <span>L</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Cold Drink Rows -->
+              <div class="space-y-1">
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Iced coffee</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Iced coffee (Medium - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Iced coffee (Large - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                </div>
+
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Mocha freezo</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Mocha freezo (Medium - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Mocha freezo (Large - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                </div>
+
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Salted caramel freezo</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Salted caramel freezo (Medium - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Salted caramel freezo (Large - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                </div>
+
+                <div class="item-row py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Chai freezo</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Chai freezo (Medium - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    <button type="button" onclick="quickOrder('Chai freezo (Large - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                </div>
+
+                <div class="item-row py-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Fudge freezo</span></div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="quickOrder('Fudge freezo (Medium - R30)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                      <button type="button" onclick="quickOrder('Fudge freezo (Large - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-stone-500 italic">White chocolate and butterscotch</span>
+                </div>
+              </div>
+
+              <!-- Variety Cold Drinks Box -->
+              <div class="mt-6 p-4 rounded-xl bg-[#F7F1E5] border border-[#E8DDC9]">
+                <div class="flex items-center justify-between font-bold text-sm text-stone-900">
+                  <span>Variety cold drinks</span>
+                  <span class="text-[#465333]">FROM R15</span>
+                </div>
+                <p class="text-xs text-stone-500 mt-1">Coke, Sprite, Fanta, Stoney, Still Water and more</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <button type="button" onclick="quickOrder('Cold Drink (Coke - R15)')" class="px-2 py-1 text-[11px] font-bold rounded bg-white hover:bg-[#465333] hover:text-white border border-[#E8DDC9]">Coke</button>
+                  <button type="button" onclick="quickOrder('Cold Drink (Sprite - R15)')" class="px-2 py-1 text-[11px] font-bold rounded bg-white hover:bg-[#465333] hover:text-white border border-[#E8DDC9]">Sprite</button>
+                  <button type="button" onclick="quickOrder('Cold Drink (Fanta - R15)')" class="px-2 py-1 text-[11px] font-bold rounded bg-white hover:bg-[#465333] hover:text-white border border-[#E8DDC9]">Fanta</button>
+                  <button type="button" onclick="quickOrder('Cold Drink (Stoney - R15)')" class="px-2 py-1 text-[11px] font-bold rounded bg-white hover:bg-[#465333] hover:text-white border border-[#E8DDC9]">Stoney</button>
+                  <button type="button" onclick="quickOrder('Cold Drink (Still Water - R15)')" class="px-2 py-1 text-[11px] font-bold rounded bg-white hover:bg-[#465333] hover:text-white border border-[#E8DDC9]">Water</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 text-center font-serif-body italic text-xl font-bold text-[#465333]">
+              Chill &bull; Sip &bull; Repeat
+            </div>
+          </div>
+
+          <!-- Column 3: SHAKES, BOBA & SPECIALTY DRINKS -->
+          <div class="space-y-6">
+            <!-- Shakes & Boba -->
+            <div id="sec-shakes-boba" class="menu-section-card p-5 sm:p-6">
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <div class="flex justify-between items-end">
+                  <h4 class="font-serif-display text-2xl font-black text-[#171714]">SHAKES & BOBA</h4>
+                  <div class="space-x-4 text-xs font-bold text-[#465333]">
+                    <span>M</span>
+                    <span>L</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Nutella milkshake -->
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <div class="flex-1"><span class="font-bold text-sm text-stone-900 block">Nutella milkshake</span></div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickOrder('Nutella milkshake (Medium - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                    <button type="button" onclick="quickOrder('Nutella milkshake (Large - R50)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R50</button>
+                  </div>
+                </div>
+
+                <!-- Classic Milkshake with Flavours -->
+                <div class="item-row pb-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-stone-900">Milkshake</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="promptFlavourOrder('Milkshake', ['Vanilla', 'Chocolate', 'Strawberry', 'Lime', 'Bubblegum', 'Cotton candy', 'Marshmallow', 'Salted caramel', 'Liquorice', 'Iced coffee'], { 'Medium': 30, 'Large': 35 })" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                      <button type="button" onclick="promptFlavourOrder('Milkshake', ['Vanilla', 'Chocolate', 'Strawberry', 'Lime', 'Bubblegum', 'Cotton candy', 'Marshmallow', 'Salted caramel', 'Liquorice', 'Iced coffee'], { 'Medium': 30, 'Large': 35 })" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R35</button>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-stone-500 italic mt-0.5">Vanilla, chocolate, strawberry, lime, bubblegum, cotton candy, marshmallow, salted caramel, liquorice, iced coffee</p>
+                </div>
+
+                <!-- Fizzy popping boba -->
+                <div class="item-row pb-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-stone-900">Fizzy popping boba</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="promptFlavourOrder('Fizzy popping boba', ['Passion fruit', 'Strawberry', 'Blueberry'], { 'Medium': 20, 'Large': 30 })" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R20</button>
+                      <button type="button" onclick="promptFlavourOrder('Fizzy popping boba', ['Passion fruit', 'Strawberry', 'Blueberry'], { 'Medium': 20, 'Large': 30 })" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-stone-500 italic mt-0.5">Passion fruit, strawberry or blueberry</p>
+                </div>
+
+                <!-- Affogato -->
+                <div class="item-row pb-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-stone-900">Affogato</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="quickOrder('Affogato (Medium - R40)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                      <button type="button" onclick="quickOrder('Affogato (Large - R45)')" class="px-2 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R45</button>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-stone-500 italic mt-0.5">Soft serve with a double espresso</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specialty Drinks -->
+            <div id="sec-specialty-drinks" class="menu-section-card p-5 sm:p-6">
+              <div class="border-b-2 border-[#465333] pb-3 mb-4 flex justify-between items-end">
+                <h4 class="font-serif-display text-2xl font-black text-[#171714]">SPECIALTY DRINKS</h4>
+                <span class="text-xs font-bold text-stone-500 italic">One size</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-stone-900">Vietnamese iced coffee</span>
+                  <button type="button" onclick="quickOrder('Vietnamese iced coffee (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                </div>
+
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-stone-900">Biscoff freezo</span>
+                  <button type="button" onclick="quickOrder('Biscoff freezo (R55)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R55</button>
+                </div>
+
+                <div class="item-row pb-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-stone-900">Red Bull freezo</span>
+                    <button type="button" onclick="quickOrder('Red Bull freezo (R50)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R50</button>
+                  </div>
+                  <p class="text-[11px] text-stone-500 italic mt-0.5">Red Bull, Sprite and a cordial of your choice</p>
+                </div>
+
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-stone-900">Strawberry daiquiri (alcohol-free)</span>
+                  <button type="button" onclick="quickOrder('Strawberry daiquiri (alcohol-free) (R45)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R45</button>
+                </div>
+
+                <div class="item-row pb-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-stone-900">Summer splash</span>
+                    <button type="button" onclick="quickOrder('Summer splash (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                  <p class="text-[11px] text-stone-500 italic mt-0.5">Sprite, cordial and fruity ice cream</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-[#E8DDC9] text-center font-serif-body italic text-xl font-bold text-[#465333]">
+          Good drinks, brighter days
+        </div>
+      </div>
+
+
+      <!-- =====================================================================
+           MENU BOARD 2: FOOD, WAFFLES & BAKING (Faithful reproduction of Menu Artwork 2)
+           ===================================================================== -->
+      <div id="board-food" class="menu-board-frame p-6 sm:p-8 bg-[#FDFBF7]">
+        <div class="text-center pb-6 mb-8 border-b-2 border-[#465333]">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#465333]">Coffee Brew In-Store Menu</span>
+          <h3 class="font-serif-display text-3xl sm:text-4xl font-extrabold text-[#171714] mt-1">
+            BURGERS &bull; SANDWICHES &bull; PIES &bull; SAVOURIES &bull; WAFFLES &bull; CAKES
+          </h3>
+          <p class="text-xs text-stone-500 font-serif-body italic mt-1">Great food, better company</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Column 1: BURGERS & CHICKEN -->
+          <div id="sec-burgers-chicken" class="menu-section-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-xl font-black text-[#171714]">BURGERS & CHICKEN</h4>
+                <p class="text-[11px] text-stone-600 italic mt-0.5">Toasted bun, lettuce, caramelised onions and sauce</p>
+              </div>
+
+              <div class="space-y-2">
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">100% beef burger</span>
+                  <button type="button" onclick="quickOrder('100% beef burger (R50)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R50</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Beef burger + chips</span>
+                  <button type="button" onclick="quickOrder('Beef burger + chips (R65)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R65</button>
+                </div>
+
+                <div class="item-row py-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-stone-900">Crumbed chicken burger</span>
+                    <button type="button" onclick="quickOrder('Crumbed chicken burger (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                  <span class="text-[10px] text-stone-500 italic">Peri-mayo sauce</span>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Crumbed chicken burger + chips</span>
+                  <button type="button" onclick="quickOrder('Crumbed chicken burger + chips (R55)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R55</button>
+                </div>
+
+                <div class="item-row py-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-stone-900">Chicken strips and chips</span>
+                    <button type="button" onclick="quickOrder('Chicken strips and chips (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                  <span class="text-[10px] text-stone-500 italic">4 crumbed strips, chips and peri-mayo dip</span>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Chicken & steak roll</span>
+                  <button type="button" onclick="quickOrder('Chicken & steak roll (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Chicken & steak roti wraps</span>
+                  <button type="button" onclick="quickOrder('Chicken & steak roti wraps (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="p-2.5 rounded-xl bg-[#F7F1E5] border border-[#E8DDC9] text-center text-xs font-bold text-stone-800">
+                <span class="cursor-pointer hover:text-[#465333]" onclick="quickOrder('Burger Extra: Add cheese (+R7)')">Add cheese R7</span>
+                <span class="text-stone-400 mx-2">|</span>
+                <span class="cursor-pointer hover:text-[#465333]" onclick="quickOrder('Portion of chips (R15)')">Portion of chips R15</span>
+              </div>
+              <div class="mt-4 text-center font-serif-body italic text-lg font-bold text-[#465333]">
+                Burger happiness
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: SANDWICHES & PIES -->
+          <div class="space-y-6 flex flex-col justify-between">
+            <!-- Sandwiches -->
+            <div id="sec-sandwiches" class="menu-section-card p-5">
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-xl font-black text-[#171714]">SANDWICHES</h4>
+                <p class="text-[11px] text-stone-600 italic mt-0.5">Two slices of toasted bread</p>
+              </div>
+
+              <div class="space-y-2">
+                <div class="item-row py-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-stone-900">Chicken mayo</span>
+                    <button type="button" onclick="quickOrder('Chicken mayo sandwich (R40)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R40</button>
+                  </div>
+                  <span class="text-[10px] text-stone-500 italic">Chicken, mayo and lettuce</span>
+                </div>
+
+                <div class="item-row py-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-stone-900">Steak</span>
+                    <button type="button" onclick="quickOrder('Steak sandwich (R50)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R50</button>
+                  </div>
+                  <span class="text-[10px] text-stone-500 italic">Steak, peri-mayo and lettuce</span>
+                </div>
+
+                <div class="item-row py-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-stone-900">Chip and cheese</span>
+                    <button type="button" onclick="quickOrder('Chip and cheese sandwich (R25)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R25</button>
+                  </div>
+                  <span class="text-[10px] text-stone-500 italic">Chips, cheese and peri-mayo</span>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Cheese and tomato</span>
+                  <button type="button" onclick="quickOrder('Cheese and tomato sandwich (R25)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R25</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pies -->
+            <div id="sec-pies" class="menu-section-card p-5">
+              <div class="border-b-2 border-[#465333] pb-3 mb-3">
+                <h4 class="font-serif-display text-xl font-black text-[#171714]">PIES</h4>
+                <p class="text-[11px] text-stone-600 italic mt-0.5">Full puff pies, served hot</p>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between font-bold text-sm text-stone-900">
+                  <span>Variety of pies</span>
+                  <span class="text-[#465333] font-extrabold text-base">R30</span>
+                </div>
+                <p class="text-[11px] text-stone-500 italic">Chicken peri-peri, mutton karahi, mutton curry, pepper steak</p>
+                <div class="grid grid-cols-2 gap-1.5 pt-2">
+                  <button type="button" onclick="quickOrder('Puff Pie (Chicken peri-peri - R30)')" class="px-2 py-1.5 text-[11px] font-bold rounded bg-[#F7F1E5] hover:bg-[#465333] hover:text-white border border-[#E8DDC9] text-left truncate">🍗 Chicken peri-peri</button>
+                  <button type="button" onclick="quickOrder('Puff Pie (Mutton karahi - R30)')" class="px-2 py-1.5 text-[11px] font-bold rounded bg-[#F7F1E5] hover:bg-[#465333] hover:text-white border border-[#E8DDC9] text-left truncate">🥩 Mutton karahi</button>
+                  <button type="button" onclick="quickOrder('Puff Pie (Mutton curry - R30)')" class="px-2 py-1.5 text-[11px] font-bold rounded bg-[#F7F1E5] hover:bg-[#465333] hover:text-white border border-[#E8DDC9] text-left truncate">🍛 Mutton curry</button>
+                  <button type="button" onclick="quickOrder('Puff Pie (Pepper steak - R30)')" class="px-2 py-1.5 text-[11px] font-bold rounded bg-[#F7F1E5] hover:bg-[#465333] hover:text-white border border-[#E8DDC9] text-left truncate">🥩 Pepper steak</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: SAVOURIES & BUBBLE WAFFLES -->
+          <div class="space-y-6 flex flex-col justify-between">
+            <!-- Savouries -->
+            <div id="sec-savouries" class="menu-section-card p-5">
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-xl font-black text-[#171714]">SAVOURIES</h4>
+                <p class="text-[11px] text-stone-600 italic mt-0.5">Mince, chicken, potato, cheese and corn</p>
+              </div>
+
+              <div class="space-y-2">
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Samoosas</span>
+                  <button type="button" onclick="quickOrder('Samoosa (R7 each)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R7 each</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">3 samoosas</span>
+                  <button type="button" onclick="quickOrder('3 samoosas (R20)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R20</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Variety of savouries</span>
+                  <button type="button" onclick="quickOrder('Variety of savouries (From R10)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">From R10</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bubble Waffles -->
+            <div id="sec-waffles" class="menu-section-card p-5">
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-xl font-black text-[#171714]">BUBBLE WAFFLES</h4>
+              </div>
+
+              <div class="space-y-2">
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Plain + 1 topping</span>
+                  <button type="button" onclick="quickOrder('Bubble Waffle - Plain + 1 topping (R55)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R55</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Nutella brownie</span>
+                  <button type="button" onclick="quickOrder('Bubble Waffle - Nutella brownie (R65)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R65</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Peppermint Aero</span>
+                  <button type="button" onclick="quickOrder('Bubble Waffle - Peppermint Aero (R65)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R65</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Ferrero</span>
+                  <button type="button" onclick="quickOrder('Bubble Waffle - Ferrero (R65)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R65</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Biscoff</span>
+                  <button type="button" onclick="quickOrder('Bubble Waffle - Biscoff (R65)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R65</button>
+                </div>
+
+                <div class="item-row py-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Mini bubble waffle</span>
+                  <button type="button" onclick="quickOrder('Mini bubble waffle (R45)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R45</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 4: BAKING & FRESH CAKES -->
+          <div id="sec-baking" class="menu-section-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="border-b-2 border-[#465333] pb-3 mb-4">
+                <h4 class="font-serif-display text-xl font-black text-[#171714]">BAKING</h4>
+              </div>
+
+              <div class="space-y-3">
+                <div class="item-row pb-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-stone-900">Muffin</span>
+                    <button type="button" onclick="promptFlavourOrder('Muffin', ['Choc-chip', 'Cappuccino', 'Blueberry', 'Lemon and poppy seed'], { 'Standard': 20 })" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R20</button>
+                  </div>
+                  <span class="text-[10px] text-stone-500 italic">Choc-chip, cappuccino, blueberry, lemon and poppy seed</span>
+                </div>
+
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Brownie</span>
+                  <button type="button" onclick="quickOrder('Brownie (R20)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R20</button>
+                </div>
+
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Brownie + ice cream</span>
+                  <button type="button" onclick="quickOrder('Brownie + ice cream (R30)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R30</button>
+                </div>
+
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Long cream doughnut</span>
+                  <button type="button" onclick="quickOrder('Long cream doughnut (R20)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R20</button>
+                </div>
+
+                <div class="item-row pb-2 flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-stone-900">Biscuits</span>
+                  <button type="button" onclick="quickOrder('Biscuits (R15)')" class="px-2.5 py-1 text-xs font-bold bg-[#F7F1E5] hover:bg-[#465333] hover:text-white rounded border border-[#E8DDC9] transition-colors">R15</button>
+                </div>
+              </div>
+
+              <!-- Fresh Cakes Box -->
+              <div class="mt-8 p-4 rounded-xl bg-[#F7F1E5] border border-[#E8DDC9] text-center">
+                <h5 class="font-serif-display text-lg font-bold text-[#465333]">Fresh Cakes Available</h5>
+                <p class="text-xs text-stone-500 italic mt-0.5">Price available on request</p>
+                <button type="button" onclick="quickOrder('Enquiry: What fresh cakes are available today?')" class="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#465333] text-white hover:bg-[#313b24] transition-colors">
+                  Enquire via WhatsApp &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6 text-center font-serif-body italic text-lg font-bold text-[#465333]">
+              Great food, better company
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-[#E8DDC9] flex flex-wrap items-center justify-between text-xs text-stone-500">
+          <span>Shop 4, 21 The Avenue East, Isipingo Beach</span>
+          <span>WhatsApp: 06 786 34567</span>
+          <span>Instagram: @coffeebrew_1</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOD & DRINK GALLERY (REAL PHOTOS EXCLUSIVELY)
+       ========================================================================= -->
+  <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-8 bg-[#F7F1E5] border-t border-[#E8DDC9]">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#465333] block mb-2">
+            In-Store Photography
+          </span>
+          <h2 class="font-serif-display text-3xl sm:text-5xl font-extrabold text-[#171714] tracking-tight">
+            Food & Cafe Gallery
+          </h2>
+          <p class="text-sm text-stone-600 mt-2 max-w-lg">
+            Real photographs of our food, toasted sandwiches, fresh pies, sundaes, cakes and cafe storefront at Shop 4, Isipingo Beach.
+          </p>
+        </div>
+      </div>
+
+      <!-- Gallery Grid of Real Photos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1: Storefront -->
+        <div onclick="openLightboxBySrc('./images/coffee-brew-storefront.jpg', 'Coffee Brew Cafe & Storefront', 'Our welcoming cafe entrance at Shop 4, 21 The Avenue East, Isipingo Beach.')" class="group relative overflow-hidden rounded-2xl bg-[#F2ECE0] cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E8DDC9] aspect-4/3 flex flex-col justify-end">
+          <img src="./images/coffee-brew-storefront.jpg" alt="Coffee Brew Storefront" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="relative p-5 text-white z-10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9] block mb-1">Cafe & Atmosphere</span>
+            <h4 class="font-serif-display text-lg font-bold leading-snug">Coffee Brew Cafe & Storefront</h4>
+            <p class="text-xs text-white/80 line-clamp-2 mt-1">Shop 4, 21 The Avenue East, Isipingo Beach</p>
+          </div>
+        </div>
+
+        <!-- 2: Gourmet Toasted Sandwiches -->
+        <div onclick="openLightboxBySrc('./images/gourmet-toasted-sandwiches.jpg', 'Our Gourmet Toasted Sandwiches', 'Steak & Melted Cheese, Tender Chicken Mayo, Savoury Veg, Crispy Chip & Cheese.')" class="group relative overflow-hidden rounded-2xl bg-[#F2ECE0] cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E8DDC9] aspect-4/3 flex flex-col justify-end">
+          <img src="./images/gourmet-toasted-sandwiches.jpg" alt="Gourmet Toasted Sandwiches" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="relative p-5 text-white z-10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9] block mb-1">Food</span>
+            <h4 class="font-serif-display text-lg font-bold leading-snug">Our Gourmet Toasted Sandwiches</h4>
+            <p class="text-xs text-white/80 line-clamp-2 mt-1">Juicy Steak, Chicken Mayo, Veg & Crispy Chip</p>
+          </div>
+        </div>
+
+        <!-- 3: Fresh Golden Puff Pies -->
+        <div onclick="openLightboxBySrc('./images/fresh-puff-pies.jpg', 'Freshly Baked Golden Puff Pies', 'Fresh out of the oven: Chicken peri-peri, mutton curry and pepper steak full puff pies.')" class="group relative overflow-hidden rounded-2xl bg-[#F2ECE0] cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E8DDC9] aspect-4/3 flex flex-col justify-end">
+          <img src="./images/fresh-puff-pies.jpg" alt="Fresh puff pies" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="relative p-5 text-white z-10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9] block mb-1">Food</span>
+            <h4 class="font-serif-display text-lg font-bold leading-snug">Freshly Baked Golden Puff Pies</h4>
+            <p class="text-xs text-white/80 line-clamp-2 mt-1">Baked hot daily at Coffee Brew (R30)</p>
+          </div>
+        </div>
+
+        <!-- 4: Chocolate Cake Slice -->
+        <div onclick="openLightboxBySrc('./images/chocolate-cake-slice.jpg', 'Decadent Layered Chocolate Fudge Cake', 'Rich layered chocolate fudge cake with fresh whipped cream on cafe table.')" class="group relative overflow-hidden rounded-2xl bg-[#F2ECE0] cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E8DDC9] aspect-4/3 flex flex-col justify-end">
+          <img src="./images/chocolate-cake-slice.jpg" alt="Chocolate fudge cake" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="relative p-5 text-white z-10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9] block mb-1">Food</span>
+            <h4 class="font-serif-display text-lg font-bold leading-snug">Layered Chocolate Fudge Cake</h4>
+            <p class="text-xs text-white/80 line-clamp-2 mt-1">Served fresh with cream on wooden cafe tables</p>
+          </div>
+        </div>
+
+        <!-- 5: Dessert Cups -->
+        <div onclick="openLightboxBySrc('./images/dessert-icecream-cups.jpg', 'Soft Serve Sundaes & Marshmallows', 'Loaded with mini marshmallows, crushed Oreo cookies and chocolate flakes.')" class="group relative overflow-hidden rounded-2xl bg-[#F2ECE0] cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E8DDC9] aspect-4/3 flex flex-col justify-end">
+          <img src="./images/dessert-icecream-cups.jpg" alt="Dessert ice cream cups" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="relative p-5 text-white z-10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9] block mb-1">Food</span>
+            <h4 class="font-serif-display text-lg font-bold leading-snug">Soft Serve & Marshmallow Sundaes</h4>
+            <p class="text-xs text-white/80 line-clamp-2 mt-1">Marshmallows, chocolate flakes & Oreo topping</p>
+          </div>
+        </div>
+
+        <!-- 6: Strawberry Sundae -->
+        <div onclick="openLightboxBySrc('./images/softserve-strawberries.jpg', 'Fresh Strawberry & Cookie Sundae', 'Soft serve layered with fresh ripe strawberries and crunchy chocolate cookie crumble.')" class="group relative overflow-hidden rounded-2xl bg-[#F2ECE0] cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E8DDC9] aspect-4/3 flex flex-col justify-end">
+          <img src="./images/softserve-strawberries.jpg" alt="Strawberry sundae" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="relative p-5 text-white z-10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9] block mb-1">Food</span>
+            <h4 class="font-serif-display text-lg font-bold leading-snug">Fresh Strawberry Sundae</h4>
+            <p class="text-xs text-white/80 line-clamp-2 mt-1">Fresh ripe strawberries & cookie crumble</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ABOUT US SECTION (Featuring Real Photos)
+       ========================================================================= -->
+  <section id="about" class="py-16 sm:py-24 px-4 sm:px-8 bg-white border-t border-[#E8DDC9]">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="rounded-2xl overflow-hidden border border-[#E8DDC9] shadow-md h-48 sm:h-64 bg-[#F2ECE0]">
+              <img src="./images/coffee-brew-storefront.jpg" alt="Coffee Brew Storefront" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-[#E8DDC9] shadow-md h-36 sm:h-44 bg-[#F2ECE0]">
+              <img src="./images/dessert-icecream-cups.jpg" alt="Dessert ice cream cups" class="w-full h-full object-cover"/>
+            </div>
+          </div>
+          <div class="space-y-4 pt-8">
+            <div class="rounded-2xl overflow-hidden border border-[#E8DDC9] shadow-md h-36 sm:h-44 bg-[#F2ECE0]">
+              <img src="./images/fresh-puff-pies.jpg" alt="Fresh golden puff pies" class="w-full h-full object-cover"/>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-[#E8DDC9] shadow-md h-48 sm:h-64 bg-[#F2ECE0]">
+              <img src="./images/chocolate-cake-slice.jpg" alt="Chocolate fudge cake" class="w-full h-full object-cover"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#465333] mb-3">
+            <span>Our Story & Philosophy</span>
+          </div>
+          <h2 class="font-serif-display text-3xl sm:text-5xl font-extrabold text-[#171714] tracking-tight leading-tight mb-6">
+            MORE THAN JUST COFFEE<span class="text-[#465333]">.</span>
+          </h2>
+
+          <div class="space-y-4 text-stone-700 text-base sm:text-lg leading-relaxed font-light">
+            <p class="font-medium text-stone-900">
+              "At Coffee Brew, we believe that great moments start with great drinks and good food."
+            </p>
+            <p>
+              "Whether you're stopping by for your favourite coffee, enjoying a refreshing milkshake, grabbing a delicious burger or treating yourself to a bubble waffle, there's always something waiting for you."
+            </p>
+            <p class="font-serif-body italic text-xl text-[#465333] pt-2">
+              "Come through, relax and make every visit a little brighter."
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-[#E8DDC9]">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-[#465333]/10 text-[#465333] flex items-center justify-center font-bold text-sm shrink-0">☕</div>
+              <div>
+                <h4 class="font-bold text-sm text-stone-900">Artisan Coffee & Freezos</h4>
+                <p class="text-xs text-stone-600 mt-0.5">Espresso, flat whites, cortados, and signature ice-blended freezos.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-[#465333]/10 text-[#465333] flex items-center justify-center font-bold text-sm shrink-0">🍔</div>
+              <div>
+                <h4 class="font-bold text-sm text-stone-900">100% Beef & Crumbed Chicken</h4>
+                <p class="text-xs text-stone-600 mt-0.5">Freshly prepared burgers, chicken strips, toasted rolls & roti wraps.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-[#465333]/10 text-[#465333] flex items-center justify-center font-bold text-sm shrink-0">🧇</div>
+              <div>
+                <h4 class="font-bold text-sm text-stone-900">Bubble Waffles & Treats</h4>
+                <p class="text-xs text-stone-600 mt-0.5">Nutella brownie, Peppermint Aero, Ferrero, and Biscoff toppings.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-[#465333]/10 text-[#465333] flex items-center justify-center font-bold text-sm shrink-0">📍</div>
+              <div>
+                <h4 class="font-bold text-sm text-stone-900">Isipingo Beach Haven</h4>
+                <p class="text-xs text-stone-600 mt-0.5">A cozy coastal retreat at Shop 4, 21 The Avenue East.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       LOCATION & CONTACT SECTION (Exact Google Maps Coordinates)
+       ========================================================================= -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-8 bg-[#F7F1E5] border-t border-[#E8DDC9]">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        
+        <!-- Left: Details & Hours Card -->
+        <div class="lg:col-span-5 flex flex-col justify-between p-8 rounded-3xl bg-white border border-[#E8DDC9] shadow-sm">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#465333] mb-3">
+              <span>Visit Us In Person</span>
+            </div>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-extrabold text-[#171714] leading-tight mb-4">
+              COFFEE BREW
+            </h2>
+            
+            <p class="text-sm text-stone-700 leading-relaxed mb-6">
+              Located in Isipingo Beach, serving exceptional coffee, warm waffles, toasted sandwiches and hearty meals seven days a week.
+            </p>
+
+            <!-- Address Block -->
+            <div class="p-4 rounded-2xl bg-[#F7F1E5] border border-[#E8DDC9] mb-6">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#465333]/10 text-[#465333] flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm text-stone-900">Physical Address</div>
+                  <div class="text-xs text-stone-600 mt-0.5 leading-snug">
+                    Shop 4, 21 The Avenue East,<br>
+                    Isipingo Beach, KwaZulu-Natal,<br>
+                    South Africa
+                  </div>
+                  <div class="text-[11px] text-stone-400 mt-1 font-mono">
+                    GPS: -29.9905904, 30.9432587
+                  </div>
+                  <a 
+                    href="https://www.google.com/maps/place/Coffee+brew/@-29.9905904,30.9432587,17z/data=!3m1!4b1!4m6!3m5!1s0x1ef7ad0045405189:0xaa4a9b69bc58c362!8m2!3d-29.9905904!4d30.9432587!16s%2Fg%2F11wj5mxywz" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[11px] font-bold text-[#465333] hover:underline mt-2"
+                  >
+                    <span>View on Google Maps &rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Opening Hours Table -->
+            <div class="mb-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Trading Hours</div>
+              <div class="space-y-1.5 text-xs text-stone-700">
+                <div class="flex justify-between py-1.5 px-3 rounded-lg bg-[#F7F1E5]/70 border border-[#E8DDC9]/60">
+                  <span class="font-medium">Monday – Thursday</span>
+                  <span class="font-bold text-[#465333]">07:00 – 19:00</span>
+                </div>
+                <div class="flex justify-between py-1.5 px-3 rounded-lg bg-[#F7F1E5]/70 border border-[#E8DDC9]/60">
+                  <span class="font-medium">Friday – Saturday</span>
+                  <span class="font-bold text-[#465333]">08:00 – 20:00</span>
+                </div>
+                <div class="flex justify-between py-1.5 px-3 rounded-lg bg-[#F7F1E5]/70 border border-[#E8DDC9]/60">
+                  <span class="font-medium">Sunday</span>
+                  <span class="font-bold text-[#465333]">09:00 – 18:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-[#E8DDC9]">
+            <a 
+              href="https://wa.me/27678634567?text=Hi%20Coffee%20Brew%2C%20I%20would%20like%20to%20order." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-whatsapp w-full py-3 rounded-xl text-center text-xs uppercase tracking-wider font-bold shadow-sm"
+            >
+              <span>Chat / Order on WhatsApp (06 786 34567)</span>
+            </a>
+
+            <a 
+              href="https://www.instagram.com/coffeebrew_1/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="btn-secondary w-full py-2.5 rounded-xl text-center text-xs uppercase tracking-wider font-bold"
+            >
+              <span>Follow on Instagram (@coffeebrew_1)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Embedded Google Map Iframe pointing to exact coordinates -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border-2 border-[#E8DDC9] shadow-lg min-h-[380px] sm:min-h-[460px] relative bg-[#F2ECE0]">
+          <iframe 
+            title="Coffee Brew Location Map"
+            src="https://maps.google.com/maps?q=-29.9905904,30.9432587&hl=en&z=17&output=embed"
+            class="w-full h-full min-h-[380px] sm:min-h-[460px] border-0"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs p-3.5 rounded-xl bg-white/95 backdrop-blur-md shadow-lg border border-[#E8DDC9] text-xs">
+            <div class="font-bold text-stone-900">Coffee Brew Isipingo Beach</div>
+            <div class="text-stone-500 text-[11px] mt-0.5">Shop 4, 21 The Avenue East</div>
+            <div class="text-[10px] text-stone-400 mt-0.5">GPS: -29.9905904, 30.9432587</div>
+            <a 
+              href="https://www.google.com/maps/place/Coffee+brew/@-29.9905904,30.9432587,17z/data=!3m1!4b1!4m6!3m5!1s0x1ef7ad0045405189:0xaa4a9b69bc58c362!8m2!3d-29.9905904!4d30.9432587!16s%2Fg%2F11wj5mxywz" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-[#465333] font-bold text-[11px] underline block mt-1.5"
+            >
+              Open in Google Maps App &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="bg-[#171714] text-[#F7F1E5] pt-16 pb-12 px-4 sm:px-8 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800">
+        <div class="space-y-4">
+          <div class="flex items-center gap-1">
+            <span class="font-serif-display font-extrabold text-2xl text-white">COFFEE BREW</span>
+          </div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-[#E8DDC9] uppercase">
+            MORE THAN JUST COFFEE
+          </div>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            Your premium independent cafe in Isipingo Beach. Freshly brewed artisan coffee, loaded waffles, burgers, shakes and baked treats.
+          </p>
+          <div class="font-serif-body italic text-sm text-[#E8DDC9]/80">
+            Chill &bull; Sip &bull; Repeat
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#E8DDC9] mb-4">Quick Navigation</h4>
+          <ul class="space-y-2 text-xs text-stone-400">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#menu" class="hover:text-white transition-colors">Full Menu (48 Items)</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About Coffee Brew</a></li>
+            <li><a href="#gallery" class="hover:text-white transition-colors">Food Gallery</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Location & Hours</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#E8DDC9] mb-4">Opening Hours</h4>
+          <ul class="space-y-2 text-xs text-stone-400">
+            <li class="flex justify-between">
+              <span>Mon – Thu:</span>
+              <span class="font-semibold text-white">07:00 – 19:00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Fri – Sat:</span>
+              <span class="font-semibold text-white">08:00 – 20:00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Sunday:</span>
+              <span class="font-semibold text-white">09:00 – 18:00</span>
+            </li>
+          </ul>
+          <div class="mt-4 text-[11px] text-stone-500 italic">
+            *Hours transcribed from menu artwork.
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#E8DDC9] mb-4">Get In Touch</h4>
+          <div class="space-y-3 text-xs text-stone-400">
+            <p>
+              Shop 4, 21 The Avenue East,<br>
+              Isipingo Beach, KwaZulu-Natal,<br>
+              South Africa
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="text-white font-bold">WhatsApp:</span>
+              <a href="https://wa.me/27678634567" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:underline font-bold">
+                06 786 34567
+              </a>
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="text-white font-bold">Instagram:</span>
+              <a href="https://www.instagram.com/coffeebrew_1/" target="_blank" rel="noopener noreferrer" class="text-[#E8DDC9] hover:underline font-bold">
+                @coffeebrew_1
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 gap-3">
+        <div>
+          &copy; <span id="currentYear">2026</span> COFFEE BREW. All rights reserved.
+        </div>
+        <div class="text-stone-400 text-center sm:text-right flex items-center justify-center sm:justify-end gap-3">
+          <span>Great food, better company &bull; Isipingo Beach</span>
+          <span>&bull;</span>
+          <a href="/admin" target="_blank" class="text-stone-400 hover:text-white transition-colors underline flex items-center gap-1 font-semibold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Owner Portal</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       POPUP OPTION PICKER MODAL (FOR SHAKES, BOBA, MUFFINS)
+       ========================================================================= -->
+  <div id="optionModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-[#E8DDC9] shadow-2xl relative">
+      <button type="button" onclick="closeOptionModal()" class="absolute top-4 right-4 p-1 text-stone-400 hover:text-stone-800 text-lg font-bold">✕</button>
+      
+      <div class="flex items-center gap-2 text-[#465333] mb-1">
+        <span class="text-sm font-bold uppercase tracking-wider">Select Options</span>
+      </div>
+      <h3 id="optionModalTitle" class="font-serif-display text-2xl font-bold text-stone-900 mb-2">Item Name</h3>
+      <p class="text-xs text-stone-500 mb-4">Choose your preferred flavour/variety and size, then tap Send to WhatsApp.</p>
+
+      <div class="space-y-3">
+        <div id="optionModalFlavourGroup">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Select Flavour / Variety:</label>
+          <select id="optionModalSelect" class="w-full text-xs font-semibold bg-[#F7F1E5] border border-[#E8DDC9] rounded-xl px-3 py-2 text-stone-800 focus:outline-none focus:border-[#465333]">
+          </select>
+        </div>
+
+        <div id="optionModalSizeGroup">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Select Size:</label>
+          <div id="optionModalSizeButtons" class="flex gap-2">
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-stone-100 space-y-2">
+        <button 
+          type="button" 
+          id="optionModalSendBtn"
+          class="btn-whatsapp w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider shadow-md"
+        >
+          <span>Send Order via WhatsApp &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FULLSCREEN LIGHTBOX MODAL
+       ========================================================================= -->
+  <div 
+    id="galleryLightboxModal" 
+    class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6"
+    onclick="closeLightbox(event)"
+  >
+    <button 
+      type="button" 
+      onclick="closeLightboxDirect()"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-20"
+      aria-label="Close Lightbox"
+    >
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center justify-center pointer-events-auto" onclick="event.stopPropagation()">
+      <img 
+        id="lightboxImage" 
+        src="" 
+        alt="" 
+        class="max-h-[70vh] sm:max-h-[75vh] max-w-full rounded-2xl object-contain shadow-2xl border border-white/10"
+      />
+      <div class="mt-4 text-center text-white max-w-xl px-4">
+        <div class="flex items-center justify-center gap-2 mb-1">
+          <span id="lightboxCategory" class="text-[10px] font-bold uppercase tracking-wider text-[#E8DDC9]"></span>
+        </div>
+        <h3 id="lightboxTitle" class="font-serif-display text-lg sm:text-xl font-bold"></h3>
+        <p id="lightboxCaption" class="text-xs text-white/80 mt-1 font-light"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SELF-CONTAINED INTERACTIVE JAVASCRIPT
+       Zero external module dependencies: works on both http:// and file:///
+       ========================================================================= -->
+  <script>
+    // WhatsApp Phone Number
+    const WA_NUMBER = "27678634567";
+
+    /**
+     * 1-Click WhatsApp Instant Auto-Type Function
+     */
+    function quickOrder(itemNameAndPrice) {
+      const message = `Hi Coffee Brew, I would like to order: ${itemNameAndPrice}.\nPlease confirm preparation time. Thank you!`;
+      const encoded = encodeURIComponent(message);
+      const url = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+      window.open(url, '_blank');
+    }
+
+    // Modal Flavour & Size Selector State
+    let currentModalItem = "";
+    let currentModalSizes = {};
+    let selectedSize = "";
+
+    function promptFlavourOrder(itemName, flavours, sizes) {
+      currentModalItem = itemName;
+      currentModalSizes = sizes;
+      
+      const modal = document.getElementById('optionModal');
+      const titleEl = document.getElementById('optionModalTitle');
+      const selectEl = document.getElementById('optionModalSelect');
+      const sizeBtnsEl = document.getElementById('optionModalSizeButtons');
+      const sizeGroupEl = document.getElementById('optionModalSizeGroup');
+
+      titleEl.textContent = itemName;
+
+      // Populate flavours
+      selectEl.innerHTML = flavours.map(f => `<option value="${f}">${f}</option>`).join('');
+
+      // Populate sizes if available
+      const sizeKeys = Object.keys(sizes);
+      if (sizeKeys.length > 0) {
+        sizeGroupEl.style.display = 'block';
+        selectedSize = sizeKeys[0];
+        sizeBtnsEl.innerHTML = sizeKeys.map(k => `
+          <button type="button" onclick="selectModalSize('${k}')" id="btn-size-${k}" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-bold border transition-colors ${k === selectedSize ? 'bg-[#465333] text-white border-[#465333]' : 'bg-[#F7F1E5] text-stone-800 border-[#E8DDC9]'}">
+            ${k} (R${sizes[k]})
+          </button>
+        `).join('');
+      } else {
+        sizeGroupEl.style.display = 'none';
+        selectedSize = "";
+      }
+
+      const sendBtn = document.getElementById('optionModalSendBtn');
+      sendBtn.onclick = function() {
+        const chosenFlavour = selectEl.value;
+        let line = `${currentModalItem} (${chosenFlavour}`;
+        if (selectedSize && sizes[selectedSize]) {
+          line += `, ${selectedSize} - R${sizes[selectedSize]}`;
+        }
+        line += ')';
+        closeOptionModal();
+        quickOrder(line);
+      };
+
+      modal.classList.remove('hidden');
+    }
+
+    function selectModalSize(sizeKey) {
+      selectedSize = sizeKey;
+      const sizeKeys = Object.keys(currentModalSizes);
+      sizeKeys.forEach(k => {
+        const btn = document.getElementById(`btn-size-${k}`);
+        if (btn) {
+          if (k === sizeKey) {
+            btn.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-bold border transition-colors bg-[#465333] text-white border-[#465333]';
+          } else {
+            btn.className = 'flex-1 py-1.5 px-3 rounded-lg text-xs font-bold border transition-colors bg-[#F7F1E5] text-stone-800 border-[#E8DDC9]';
+          }
+        }
+      });
+    }
+
+    function closeOptionModal() {
+      const modal = document.getElementById('optionModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Lightbox Controls
+    function openLightboxBySrc(src, title, caption) {
+      const modal = document.getElementById('galleryLightboxModal');
+      const img = document.getElementById('lightboxImage');
+      const titleEl = document.getElementById('lightboxTitle');
+      const catEl = document.getElementById('lightboxCategory');
+      const captionEl = document.getElementById('lightboxCaption');
+
+      if (img) img.src = src;
+      if (titleEl) titleEl.textContent = title;
+      if (catEl) catEl.textContent = "Verified Photograph";
+      if (captionEl) captionEl.textContent = caption;
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'galleryLightboxModal') {
+        closeLightboxDirect();
+      }
+    }
+
+    function closeLightboxDirect() {
+      const modal = document.getElementById('galleryLightboxModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightboxDirect();
+        closeOptionModal();
+      }
+    });
+
+    // Mobile Navigation Drawer Toggle
+    const mobileOpenBtn = document.getElementById('mobileMenuOpenBtn');
+    const mobileCloseBtn = document.getElementById('mobileMenuCloseBtn');
+    const mobileDrawer = document.getElementById('mobileMenuDrawer');
+    const mobileOverlay = document.getElementById('mobileMenuOverlay');
+
+    function toggleMobile(open) {
+      if (!mobileDrawer || !mobileOverlay) return;
+      if (open) {
+        mobileOverlay.classList.remove('hidden');
+        mobileDrawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileDrawer.classList.add('translate-x-full');
+        mobileOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', () => toggleMobile(true));
+    if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => toggleMobile(false));
+    if (mobileOverlay) mobileOverlay.addEventListener('click', () => toggleMobile(false));
+    document.querySelectorAll('#mobileMenuDrawer a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => toggleMobile(false));
+    });
+
+    // Real-Time SAST Operating Hours Calculator
+    function updateHoursStatus() {
+      const badge = document.getElementById('liveStatusBadge');
+      if (!badge) return;
+
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const sast = new Date(utc + (3600000 * 2)); // UTC+2 South Africa
+
+      const day = sast.getDay();
+      const currentDec = sast.getHours() + (sast.getMinutes() / 60);
+
+      let isOpen = false;
+      let closeStr = "";
+      let openStr = "";
+
+      if (day >= 1 && day <= 4) { // Mon-Thu 7am-7pm
+        if (currentDec >= 7 && currentDec < 19) {
+          isOpen = true;
+          closeStr = "7:00 PM";
+        } else {
+          openStr = currentDec < 7 ? "Today at 7:00 AM" : "Tomorrow at 7:00 AM";
+        }
+      } else if (day === 5 || day === 6) { // Fri-Sat 8am-8pm
+        if (currentDec >= 8 && currentDec < 20) {
+          isOpen = true;
+          closeStr = "8:00 PM";
+        } else {
+          openStr = currentDec < 8 ? "Today at 8:00 AM" : "Tomorrow at 8:00 AM";
+        }
+      } else { // Sun 9am-6pm
+        if (currentDec >= 9 && currentDec < 18) {
+          isOpen = true;
+          closeStr = "6:00 PM";
+        } else {
+          openStr = currentDec < 9 ? "Today at 9:00 AM" : "Monday at 7:00 AM";
+        }
+      }
+
+      badge.innerHTML = isOpen ? `
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 bg-emerald-900/40 border border-emerald-600/30 px-2 py-0.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse"></span>
+          <span>Open Now &bull; Closes ${closeStr}</span>
+        </span>
+      ` : `
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-300 bg-stone-800/40 border border-stone-600/30 px-2 py-0.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-stone-500"></span>
+          <span>Closed &bull; Opens ${openStr}</span>
+        </span>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHoursStatus();
+      const yr = document.getElementById('currentYear');
+      if (yr) yr.textContent = new Date().getFullYear();
+    });
+  </script>
+  <!-- =========================================================================
+       FLOATING LIVE SYNC NOTIFICATION TOAST
+       ========================================================================= -->
+  <div id="liveSyncToast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-[#171714]/90 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2.5 border border-stone-700 text-xs backdrop-blur-xs">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+      <span id="liveSyncToastMsg">Menu prices updated live</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       REALTIME MULTI-DEVICE SYNCHRONISATION ENGINE
+       Subscribes to Supabase WebSockets; updates Phone A when Phone B edits.
+       ========================================================================= -->
+  <script type="module">
+    import { 
+      fetchSpecials, 
+      fetchMenuItems, 
+      fetchSiteSettings, 
+      subscribeToRealtimeChanges 
+    } from './src/js/supabaseClient.js';
+
+    const THEME_STYLES = {
+      'classic-cream': {
+        border: 'border-[#465333]',
+        bg: 'bg-[#FFFDF9]',
+        badgeBg: 'bg-[#E8DDC9]',
+        badgeText: 'text-[#465333]',
+        textColor: 'text-[#171714]',
+        mutedColor: 'text-stone-600',
+        priceColor: 'text-[#171714]',
+        saveBg: 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+      },
+      'coffee-house': {
+        border: 'border-[#C89D7C]',
+        bg: 'bg-[#211812]',
+        badgeBg: 'bg-[#C89D7C]',
+        badgeText: 'text-[#211812]',
+        textColor: 'text-[#F5EBE1]',
+        mutedColor: 'text-stone-300',
+        priceColor: 'text-[#C89D7C]',
+        saveBg: 'bg-[#C89D7C] text-[#211812]'
+      },
+      'fresh-modern': {
+        border: 'border-[#2E5A36]',
+        bg: 'bg-[#F2F7F2]',
+        badgeBg: 'bg-[#D6E8D8]',
+        badgeText: 'text-[#1E3F24]',
+        textColor: 'text-[#1E3F24]',
+        mutedColor: 'text-stone-600',
+        priceColor: 'text-[#2E5A36]',
+        saveBg: 'bg-[#2E5A36] text-white'
+      },
+      'weekend-special': {
+        border: 'border-[#D96B27]',
+        bg: 'bg-[#FFF9F2]',
+        badgeBg: 'bg-[#FFE2CF]',
+        badgeText: 'text-[#963F0B]',
+        textColor: 'text-[#171714]',
+        mutedColor: 'text-stone-700',
+        priceColor: 'text-[#963F0B]',
+        saveBg: 'bg-[#D96B27] text-white'
+      },
+      'limited-offer': {
+        border: 'border-[#E5A93C]',
+        bg: 'bg-[#1C1C1E]',
+        badgeBg: 'bg-[#E5A93C]',
+        badgeText: 'text-[#171714]',
+        textColor: 'text-white',
+        mutedColor: 'text-stone-300',
+        priceColor: 'text-[#E5A93C]',
+        saveBg: 'bg-[#E5A93C] text-black font-extrabold'
+      },
+      'festive-special': {
+        border: 'border-[#A32244]',
+        bg: 'bg-[#FFF5F7]',
+        badgeBg: 'bg-[#FAD1DB]',
+        badgeText: 'text-[#6D112B]',
+        textColor: 'text-[#171714]',
+        mutedColor: 'text-stone-700',
+        priceColor: 'text-[#6D112B]',
+        saveBg: 'bg-[#A32244] text-white'
+      },
+      'minimal-luxury': {
+        border: 'border-[#171714]',
+        bg: 'bg-[#FFFFFF]',
+        badgeBg: 'bg-[#E8DDC9]',
+        badgeText: 'text-[#171714]',
+        textColor: 'text-[#171714]',
+        mutedColor: 'text-stone-600',
+        priceColor: 'text-[#171714]',
+        saveBg: 'bg-[#171714] text-white'
+      }
+    };
+
+    function showLiveSyncToast(msg) {
+      const toast = document.getElementById('liveSyncToast');
+      const text = document.getElementById('liveSyncToastMsg');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    function renderSpecials(specials) {
+      const container = document.getElementById('liveSpecialsGrid');
+      if (!container || !specials || specials.length === 0) return;
+
+      const activeSpecials = specials.filter(s => s.is_active !== false);
+      if (activeSpecials.length === 0) return;
+
+      container.innerHTML = activeSpecials.map(s => {
+        const theme = THEME_STYLES[s.theme] || THEME_STYLES['classic-cream'];
+        const savings = Math.max(0, s.original_price - s.special_price);
+        const orderTxt = `${s.title} Special (R${s.special_price})`;
+
+        return `
+          <div class="special-card rounded-3xl border-2 ${theme.border} ${theme.bg} p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between relative overflow-hidden" data-special-id="${s.id}">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${theme.badgeBg} ${theme.badgeText}">
+                  ${escapeHtml(s.badge || 'Special')}
+                </span>
+                ${savings > 0 ? `
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${theme.saveBg}">
+                    Save R${savings}
+                  </span>
+                ` : ''}
+              </div>
+
+              ${s.image_url ? `
+                <div class="h-44 rounded-2xl overflow-hidden mb-4 border border-stone-200 shadow-xs">
+                  <img src="${escapeHtml(s.image_url)}" alt="${escapeHtml(s.title)}" class="w-full h-full object-cover">
+                </div>
+              ` : ''}
+
+              <h3 class="font-serif-display text-xl font-bold ${theme.textColor} leading-tight mb-2">
+                ${escapeHtml(s.title)}
+              </h3>
+              <p class="text-xs ${theme.mutedColor} leading-relaxed mb-4">
+                ${escapeHtml(s.description || '')}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex items-baseline justify-between pt-3 border-t border-stone-200/40 mb-4">
+                <div>
+                  <span class="text-xs line-through text-stone-400 mr-2">R${s.original_price}</span>
+                  <span class="text-3xl font-black font-serif-display ${theme.priceColor}">R${s.special_price}</span>
+                </div>
+                <span class="text-xs font-bold text-stone-500">Promotional Deal</span>
+              </div>
+
+              <button 
+                type="button" 
+                onclick="quickOrder('${escapeHtml(orderTxt).replace(/'/g, "\\'")}')" 
+                class="w-full btn-whatsapp py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm flex items-center justify-center gap-2"
+              >
+                <span>Order Special on WhatsApp</span>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.507 14.307l-.009.075c-.338.834-1.22 1.488-2.072 1.706-.58.148-1.341.266-3.896-.788-3.266-1.348-5.37-4.664-5.533-4.88-.163-.217-1.326-1.765-1.326-3.366 0-1.602.836-2.39 1.134-2.716.299-.326.653-.408.87-.408.218 0 .436.002.626.012.202.01.472-.077.738.564.272.653.926 2.257 1.008 2.42.081.163.136.353.027.57-.109.217-.163.353-.326.543-.163.19-.344.425-.491.57-.163.163-.334.342-.143.668.19.326.848 1.4 1.817 2.264 1.248 1.111 2.3 1.455 2.626 1.618.326.163.517.136.708-.082.19-.217.816-.95 1.034-1.277.217-.326.435-.272.734-.163.299.109 1.898.895 2.224 1.059.326.163.543.245.626.381.082.136.082.788-.256 1.622zM12 2C6.486 2 2 6.486 2 12c0 1.89.526 3.66 1.442 5.176L2 22l4.981-1.41C8.423 21.493 10.154 22 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateLiveMenuItem(item) {
+      if (!item || !item.name) return;
+
+      const itemName = item.name.trim();
+
+      // Find all item-row elements matching this item name
+      document.querySelectorAll('.item-row').forEach(row => {
+        const titleEl = row.querySelector('.font-bold');
+        if (!titleEl) return;
+
+        if (titleEl.textContent.trim().toLowerCase() === itemName.toLowerCase()) {
+          // Handle active/inactive visibility
+          if (item.is_active === false) {
+            row.classList.add('opacity-40', 'line-through');
+            const btns = row.querySelectorAll('button');
+            btns.forEach(b => {
+              b.disabled = true;
+              b.title = "Item currently unavailable";
+            });
+          } else {
+            row.classList.remove('opacity-40', 'line-through');
+            const btns = row.querySelectorAll('button');
+            btns.forEach(b => {
+              b.disabled = false;
+            });
+          }
+
+          // Handle size price updates if available
+          if (item.sizes && typeof item.sizes === 'object') {
+            const btns = row.querySelectorAll('button');
+            if (btns.length === 3 && item.sizes.Small && item.sizes.Medium && item.sizes.Large) {
+              btns[0].textContent = `R${item.sizes.Small.price}`;
+              btns[0].setAttribute('onclick', `quickOrder('${itemName} (Small 250ml - R${item.sizes.Small.price})')`);
+
+              btns[1].textContent = `R${item.sizes.Medium.price}`;
+              btns[1].setAttribute('onclick', `quickOrder('${itemName} (Medium 350ml - R${item.sizes.Medium.price})')`);
+
+              btns[2].textContent = `R${item.sizes.Large.price}`;
+              btns[2].setAttribute('onclick', `quickOrder('${itemName} (Large 500ml - R${item.sizes.Large.price})')`);
+
+              btns.forEach(b => flashElement(b));
+            } else if (btns.length === 2 && item.sizes.Medium && item.sizes.Large) {
+              btns[0].textContent = `R${item.sizes.Medium.price}`;
+              btns[0].setAttribute('onclick', `quickOrder('${itemName} (Medium - R${item.sizes.Medium.price})')`);
+
+              btns[1].textContent = `R${item.sizes.Large.price}`;
+              btns[1].setAttribute('onclick', `quickOrder('${itemName} (Large - R${item.sizes.Large.price})')`);
+
+              btns.forEach(b => flashElement(b));
+            } else if (btns.length >= 1 && item.price) {
+              btns[0].textContent = `R${item.price}`;
+              btns[0].setAttribute('onclick', `quickOrder('${itemName} (R${item.price})')`);
+              flashElement(btns[0]);
+            }
+          } else if (item.price) {
+            const btn = row.querySelector('button');
+            if (btn) {
+              btn.textContent = `R${item.price}`;
+              btn.setAttribute('onclick', `quickOrder('${itemName} (R${item.price})')`);
+              flashElement(btn);
+            }
+          }
+        }
+      });
+    }
+
+    function flashElement(el) {
+      if (!el) return;
+      el.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-100');
+      setTimeout(() => {
+        el.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-100');
+      }, 2000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    async function syncLatest() {
+      try {
+        const [specials, items, settings] = await Promise.all([
+          fetchSpecials(false),
+          fetchMenuItems(),
+          fetchSiteSettings()
+        ]);
+
+        if (specials) renderSpecials(specials);
+        if (items) {
+          items.forEach(updateLiveMenuItem);
+        }
+      } catch (err) {
+        console.warn("[LiveSync] Sync check:", err);
+      }
+    }
+
+    // Subscribe to realtime database broadcast
+    subscribeToRealtimeChanges({
+      onStatusChange: (status) => {
+        console.log("[LiveSync] Database connection status:", status);
+      },
+      onMenuItemChange: (payload) => {
+        console.log("[LiveSync] Menu Item updated:", payload);
+        if (payload.new) {
+          updateLiveMenuItem(payload.new);
+          showLiveSyncToast(`Price updated for ${payload.new.name} in real-time`);
+        }
+      },
+      onSpecialChange: (payload) => {
+        console.log("[LiveSync] Specials updated:", payload);
+        fetchSpecials(false).then(renderSpecials);
+        showLiveSyncToast("Specials updated live");
+      },
+      onSettingsChange: (payload) => {
+        console.log("[LiveSync] Site settings updated:", payload);
+        showLiveSyncToast("Opening hours & contact updated");
+      },
+      onRefetch: () => {
+        syncLatest();
+      }
+    });
+
+    // Initial fetch on page load
+    syncLatest();
+
+    // Reconnection & visibility listeners for mobile devices
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncLatest();
+      }
+    });
+    window.addEventListener('online', syncLatest);
+
+    // Heartbeat fallback: poll every 30 seconds
+    setInterval(syncLatest, 30000);
+  </script>
+</body>
+</html>
